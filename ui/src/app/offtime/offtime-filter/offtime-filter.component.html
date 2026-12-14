@@ -47,7 +47,7 @@
 
           <hlm-select-content *hlmSelectPortal class="max-h-[30rem]">
             <hlm-select-group>
-            @for (user of profiles(); track user.user!.id) {
+            @for (user of _selectableProfiles(); track user.user!.id) {
             <hlm-select-item [value]="user.user!.id" class="group">
               <hlm-avatar
                 class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-4"
@@ -62,6 +62,13 @@
         </hlm-select-content>
 
         </hlm-select-multiple>
+      </div>
+
+      <div class="py-2">
+        <label hlmLabel class="font-normal">
+          <hlm-checkbox name="showDeleted" [(ngModel)]="_showDeletedFilter" />
+          Gelöschte Mitarbeiter anzeigen
+        </label>
       </div>
 
       <hlm-separator decorative />

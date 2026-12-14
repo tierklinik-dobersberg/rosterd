@@ -234,6 +234,7 @@ export class OfftimeComponent {
     const entries = this._entries();
     const sort = this._sort();
     const profiles = this._profiles();
+    const deletedUsers = new Set(profiles.filter(p => p.user?.deleted).map(p => p.user!.id));
 
     const filtered = entries
       .filter((value) => {
@@ -241,6 +242,10 @@ export class OfftimeComponent {
           if (value.approval) {
             return false;
           }
+        }
+
+        if (!filter.showDeleted && deletedUsers.has(value.requestorId)) {
+          return false;
         }
 
         if (!filter.profiles || filter.profiles.length === 0) {

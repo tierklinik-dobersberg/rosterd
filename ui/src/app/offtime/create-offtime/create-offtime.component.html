@@ -47,10 +47,7 @@
     </div>
 
     <div class="flex flex-col">
-    </div>
-
-    <div class="flex flex-col">
-      <label hlmLabel for="daterange">
+      <label hlmLabel for="daterange" class="flex-col items-stretch! gap-1">
         <span class="flex items-center justify-between">
           <span>
             Zeitraum
@@ -60,7 +57,7 @@
             <hlm-checkbox name="wholeDays" [(ngModel)]="_wholeDays" />
           </label>
         </span>
-        <nz-range-picker hlmInput required [nzShowTime]="!_wholeDays()" name="daterange"
+        <nz-range-picker hlmInput class="w-full" required [nzShowTime]="!_wholeDays()" name="daterange"
           [(ngModel)]="_range"></nz-range-picker>
       </label>
     </div>

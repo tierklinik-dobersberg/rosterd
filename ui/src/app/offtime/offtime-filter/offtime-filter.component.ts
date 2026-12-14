@@ -1,6 +1,8 @@
 import { profileSelectLabels } from '../../common/select-labels';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
@@ -23,12 +25,15 @@ export interface OffTimeFilter {
   profiles: string[];
   timeRange: [Date, Date] | null;
   state: OffTimeState;
+  /** Whether requests of deleted users should be shown */
+  showDeleted: boolean;
 }
 
 export const emptyFilter: OffTimeFilter = {
   profiles: [],
   timeRange: null,
   state: 'all',
+  showDeleted: false,
 } as const;
 
 @Component({
@@ -40,6 +45,8 @@ export const emptyFilter: OffTimeFilter = {
     HlmButtonImports,
     HlmSeparatorImports,
     HlmRadioGroupImports,
+    HlmCheckboxImports,
+    HlmLabelImports,
     HlmSelectImports,
     FormsModule,
     HlmAvatarImports,
@@ -62,6 +69,7 @@ export class OffTimeFilterComponent {
   protected readonly _profileFilter = signal<string[]>([]);
   protected readonly _stateFilter = signal<OffTimeState>('all');
   protected readonly _timeRangeFilter = signal<[Date, Date] | null>(null);
+  protected readonly _showDeletedFilter = signal(false);
   protected readonly _layout = inject(LayoutService);
 
   @ViewChild('button', { static: true, read: ElementRef })
@@ -74,7 +82,8 @@ export class OffTimeFilterComponent {
 
     return (!current.profiles || current.profiles.length === 0)
       && current.state === 'all'
-      && current.timeRange === null;
+      && current.timeRange === null
+      && !current.showDeleted;
   })
 
   protected readonly _computedButtonVariant = computed(() => {
@@ -91,21 +100,31 @@ export class OffTimeFilterComponent {
     const profiles = this._profileFilter();
     const state = this._stateFilter();
     const timeRange = this._timeRangeFilter();
+    const showDeleted = this._showDeletedFilter();
 
     return {
       profiles,
       timeRange,
       state,
+      showDeleted,
     }
   })
 
   readonly profiles = input.required<Profile[]>();
+
+  /** Profiles selectable in the user filter (deleted users only if they should be shown) */
+  protected readonly _selectableProfiles = computed(() => {
+    const showDeleted = this._showDeletedFilter();
+
+    return this.profiles().filter(p => showDeleted || !p.user?.deleted);
+  });
 
   @Input()
   set filter(fn: OffTimeFilter) {
     this._profileFilter.set(fn.profiles);
     this._stateFilter.set(fn.state);
     this._timeRangeFilter.set(fn.timeRange);
+    this._showDeletedFilter.set(!!fn.showDeleted);
   }
 
   public readonly filterChange = output<OffTimeFilter>();
