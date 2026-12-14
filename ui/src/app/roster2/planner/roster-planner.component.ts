@@ -1,17 +1,17 @@
-import { AfterRenderPhase, ChangeDetectionStrategy, Component, ElementRef, Injector, ViewChild, afterNextRender, computed, inject} from "@angular/core";
+import { HlmDialogService } from '@spartan-ng/helm/dialog';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, ViewChild, afterNextRender, computed, inject} from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
-import { HlmDialogService } from "@tierklinik-dobersberg/angular/dialog";
 import { LayoutService } from "@tierklinik-dobersberg/angular/layout";
 import { differenceInCalendarDays } from 'date-fns';
 import { filter, map, take } from "rxjs";
-import { toDateString } from "src/utils";
+import { toDateString } from "../../../utils";
 import { ApprovalComponent } from "../approval/approval.component";
 import { RosterPlannerService } from "./planner.service";
 import { TkdRosterPlannerSettingsComponent } from "./settings";
 
-
 @Component({
+  standalone: false,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'tkd-roster-planner',
   templateUrl: './roster-planner.html',
@@ -101,15 +101,16 @@ export class TkdRosterPlannerComponent {
     }
 
     this.dialog.open(ApprovalComponent, {
-      contentClass: 'w-fit max-w-[90vw]',
+      // limit the height so the dialog can be scrolled if it's larger than
+      // the screen (e.g. many employees)
+      contentClass: 'w-fit max-w-[90vw] max-h-[90vh] overflow-y-auto',
       context: {
         id: this._service.rosterId(),
       },
-      closeOnBackdropClick: false,
       closeOnOutsidePointerEvents: false,
     })
       .closed$
-      .pipe(filter((v: string) => v === 'approve'))
+      .pipe(filter((v): v is 'approve' => v === 'approve'))
       .subscribe(() => {
         this._service.reload();
       })
@@ -142,10 +143,9 @@ export class TkdRosterPlannerComponent {
           .then(() => {
             if (!this.layout.lg()) {
               const today = toDateString(new Date());
-              afterNextRender(() => {
-                this.scrollToDate(today);
+              afterNextRender({
+                read: () => this.scrollToDate(today),
               }, {
-                phase: AfterRenderPhase.Read,
                 injector,
               })
             }

@@ -11,6 +11,8 @@ export const environment = {
   officeHourService: "",
   orthancBridge: "",
   taskService: "",
+  longRunning: "",
+  treatmentService: "",
 }
 
 import 'zone.js/plugins/zone-error';

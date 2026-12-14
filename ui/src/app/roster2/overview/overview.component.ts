@@ -1,17 +1,17 @@
+import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { ChangeDetectionStrategy, Component, OnInit, TrackByFunction, computed, inject, isDevMode, model, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConnectError } from '@connectrpc/connect';
 import { provideIcons } from '@ng-icons/core';
 import { lucideArrowUpDown, lucideCheck, lucideEye, lucideMoreVertical, lucidePencil, lucideSend, lucideTrash2 } from '@ng-icons/lucide';
 import { injectRosterService } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogService } from '@tierklinik-dobersberg/angular/dialog';
 import { Roster, RosterType } from '@tierklinik-dobersberg/apis/roster/v1';
 import { toast } from 'ngx-sonner';
 import { filter } from 'rxjs';
 import { injectUserProfiles } from '@tierklinik-dobersberg/angular/behaviors';
 import { injectContainerSize } from '@tierklinik-dobersberg/angular/container';
 import { SortColumn } from '@tierklinik-dobersberg/angular/table-sort';
-import { toDateString } from 'src/utils';
+import { toDateString } from '../../../utils';
 import { ApprovalComponent } from '../approval/approval.component';
 import { RosterPlannerService } from '../planner/planner.service';
 
@@ -56,12 +56,13 @@ const sortFunctions: Record<string, (a: Roster, b: Roster) => number> = {
   }
 } as const;
 
-
 @Component({
+  standalone: false,
   selector: 'app-overview',
   templateUrl: './overview.component.html',
   styles: [
     `
+    @reference "../../../styles.css";
     :host {
       @apply flex flex-col overflow-hidden flex-grow;
     }
@@ -220,11 +221,10 @@ export class TkdRosterOverviewComponent implements OnInit {
       context: {
         id: id,
       },
-      closeOnBackdropClick: false,
       closeOnOutsidePointerEvents: false,
     })
       .closed$
-      .pipe(filter((val: string) => val === 'approve'))
+      .pipe(filter((val): val is 'approve' => val === 'approve'))
       .subscribe(() => this.loadRosters());
   }
 

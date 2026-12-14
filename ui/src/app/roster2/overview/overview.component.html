@@ -5,13 +5,13 @@
 
 
   <hlm-dialog>
-    <button hlmBtn variant="default" brnDialogTrigger>
-      <hlm-icon name="lucideListPlus" size="sm" class="mr-2"></hlm-icon>
+    <button hlmBtn variant="default" hlmDialogTrigger>
+      <ng-icon name="lucideListPlus" size="16px" class="mr-2"></ng-icon>
       Erstellen
     </button>
 
     <form (ngSubmit)="createRoster()" #createForm="ngForm">
-      <hlm-dialog-content class="sm:max-w-[425px]" *brnDialogContent="let ctx;">
+      <hlm-dialog-content class="sm:max-w-[425px]" *hlmDialogPortal="let ctx;">
         <hlm-dialog-header>
           <h3 hlmDialogTitle>Dienstplan erstellen: {{ ctx.a }}</h3>
           <p hlmDialogDescription>Bitte wähle den Zeitraum für den du einen Dienstplan erstellen möchtest.</p>
@@ -20,18 +20,19 @@
         <div class="py-4 grid gap-4">
           <div class="items-center grid grid-cols-3 gap-4">
             <label hlmLabel for="createRosterType" class="text-right whitespace-nowrap">Dienstplan-Art</label>
-            <brn-select name="createRosterType" [(ngModel)]="createRosterType" class="inline-block col-span-2"
-              placeholder="Bitte auswählen" required>
+            <hlm-select name="createRosterType" [(ngModel)]="createRosterType" class="inline-block col-span-2" required>
               <hlm-select-trigger class="w-full">
-                <hlm-select-value />
+                <hlm-select-value placeholder="Bitte auswählen" />
               </hlm-select-trigger>
 
-              <hlm-select-content class="w-56 max-h-[30rem]">
+              <hlm-select-content *hlmSelectPortal class="w-56 max-h-[30rem]">
+                <hlm-select-group>
                 @for (type of rosterTypes(); track type.uniqueName) {
-                <hlm-option [value]="type.uniqueName"> {{ type.uniqueName }}</hlm-option>
+                <hlm-select-item [value]="type.uniqueName"> {{ type.uniqueName }}</hlm-select-item>
                 }
-              </hlm-select-content>
-            </brn-select>
+              </hlm-select-group>
+            </hlm-select-content>
+            </hlm-select>
 
           </div>
           <div class="items-center grid grid-cols-3 gap-4">
@@ -52,43 +53,42 @@
 
 <div class="overflow-auto">
 
-  <brn-table hlm stickyHeader class="mt-4 block min-h-[335px] overflow-auto rounded-md border"
-    [dataSource]="_sortedRosters()" [trackBy]="trackRoster" [displayedColumns]="_displayedColumns()">
+  <cdk-table tkdTable class="mt-4 block min-h-[335px] overflow-auto rounded-md border"
+    [dataSource]="_sortedRosters()" [trackBy]="trackRoster">
 
-    <brn-column-def name="range" class="flex-1">
-      <hlm-th *brnHeaderDef>
+    <ng-container cdkColumnDef="range">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-1">
         <tkd-sort-th [(current)]="_sort">
           Zeitraum
         </tkd-sort-th>
-      </hlm-th>
+      </cdk-header-cell>
 
-      <hlm-td *brnCellDef="let e">
+      <cdk-cell *cdkCellDef="let e" tkdTd="flex-1">
         <span class="flex flex-1 flex-row gap-1 flex-wrap">
           <span class="whitespace-nowrap">{{ e.roster.from }}</span> - <span class="whitespace-nowrap">{{ e.roster.to
             }}</span>
         </span>
-      </hlm-td>
-    </brn-column-def>
+      </cdk-cell>
+    </ng-container>
 
-    <brn-column-def name="type" class="w-1/6 min-w-[8rem]">
-      <hlm-th *brnHeaderDef>
+    <ng-container cdkColumnDef="type">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="w-1/6 min-w-[8rem]">
         <tkd-sort-th [(current)]="_sort">
           Type
         </tkd-sort-th>
-      </hlm-th>
+      </cdk-header-cell>
 
-      <hlm-td *brnCellDef="let e">
+      <cdk-cell *cdkCellDef="let e" tkdTd="w-1/6 min-w-[8rem]">
         {{ e.roster.rosterTypeName }}
-      </hlm-td>
-    </brn-column-def>
+      </cdk-cell>
+    </ng-container>
 
-    <brn-column-def name="editor" class="w-1/6">
-      <hlm-th *brnHeaderDef truncate>Bearbeiter</hlm-th>
-      <hlm-td *brnCellDef="let e" class="gap-3" truncate>
-        @if ((e.roster.lastModifiedBy | toUser:profiles()); as editor) {
+    <ng-container cdkColumnDef="editor">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="w-1/6"><span class="flex-1 truncate">Bearbeiter</span></cdk-header-cell>
+      <cdk-cell *cdkCellDef="let e" class="gap-3" tkdTd="w-1/6"><span class="flex-1 truncate">@if ((e.roster.lastModifiedBy | toUser:profiles()); as editor) {
 
         <span class="inline-flex flex-row items-center justify-start gap-2">
-          <hlm-avatar size="medium">
+          <hlm-avatar size="default">
             <img [attr.src]="editor | avatar" hlmAvatarImage [attr.alt]="editor | displayName">
 
             <span class="uppercase" hlmAvatarFallback [style.backgroundColor]="editor | color"
@@ -100,22 +100,21 @@
 
         } @else {
         <span class="text-secondary">N/A</span>
-        }
-      </hlm-td>
-    </brn-column-def>
+        }</span></cdk-cell>
+    </ng-container>
 
-    <brn-column-def name="approval" class="w-1/6 min-w-[10rem]">
-      <hlm-th *brnHeaderDef>
+    <ng-container cdkColumnDef="approval">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="w-1/6 min-w-[10rem]">
         <tkd-sort-th [(current)]="_sort">
           Freigabe
         </tkd-sort-th>
-      </hlm-th>
+      </cdk-header-cell>
 
-      <hlm-td *brnCellDef="let e">
+      <cdk-cell *cdkCellDef="let e" tkdTd="w-1/6 min-w-[10rem]">
         @if (e.roster.approved) {
         @if ((e.roster.approverUserId | toUser:profiles()); as approver) {
         <span class="flex flex-row items-center justify-start gap-2">
-          <hlm-avatar size="medium">
+          <hlm-avatar size="default">
             <img [attr.src]="approver | avatar" hlmAvatarImage [attr.alt]="approver | displayName">
 
             <span class="uppercase" hlmAvatarFallback [style.backgroundColor]="approver | color"
@@ -127,38 +126,38 @@
         } @else {
         N/A
         }
-      </hlm-td>
-    </brn-column-def>
+      </cdk-cell>
+    </ng-container>
 
-    <brn-column-def name="lastEdit" class="w-1/6">
-      <hlm-th *brnHeaderDef>
+    <ng-container cdkColumnDef="lastEdit">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="w-1/6">
         <tkd-sort-th [(current)]="_sort">
           Letzte Änderung
         </tkd-sort-th>
-      </hlm-th>
-      <hlm-td *brnCellDef="let e">
+      </cdk-header-cell>
+      <cdk-cell *cdkCellDef="let e" tkdTd="w-1/6">
         {{ e.roster.updatedAt?.toDate() | date:'mediumDate'}}
-      </hlm-td>
-    </brn-column-def>
+      </cdk-cell>
+    </ng-container>
 
-    <brn-column-def name="casIndex" class="w-[8rem]">
-      <hlm-th *brnHeaderDef>
+    <ng-container cdkColumnDef="casIndex">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="w-[8rem]">
         CAS
-      </hlm-th>
-      <hlm-td *brnCellDef="let e">
+      </cdk-header-cell>
+      <cdk-cell *cdkCellDef="let e" tkdTd="w-[8rem]">
         {{ e.roster.casIndex }}
-      </hlm-td>
-    </brn-column-def>
+      </cdk-cell>
+    </ng-container>
 
-    <brn-column-def name="actions" class="w-[20px] {{ !container.sm() ? 'p-0' : ''}}">
-      <hlm-th *brnHeaderDef></hlm-th>
-      <hlm-td *brnCellDef="let e" class="justify-end">
-        <button hlmBtn variant="ghost" size="icon" [brnMenuTriggerFor]="menu4">
-          <hlm-icon name="lucideMoreVertical" size="sm" />
+    <ng-container cdkColumnDef="actions">
+      <cdk-header-cell *cdkHeaderCellDef tkdTh="w-[20px] {{ !container.sm() ? 'p-0' : ''}}"></cdk-header-cell>
+      <cdk-cell *cdkCellDef="let e" class="justify-end" tkdTd="w-[20px] {{ !container.sm() ? 'p-0' : ''}}">
+        <button hlmBtn variant="ghost" size="icon" [hlmDropdownMenuTrigger]="menu4">
+          <ng-icon name="lucideMoreVertical" size="16px" />
         </button>
 
         <hlm-alert-dialog #dialog>
-          <hlm-alert-dialog-content *brnAlertDialogContent="let ctx">
+          <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
             <hlm-alert-dialog-header>
               <h3 hlmAlertDialogTitle>Dienstplan wirklich löschen?</h3>
               <p hlmAlertDialogDescription>
@@ -176,77 +175,79 @@
         </hlm-alert-dialog>
 
         <ng-template #exportMenu>
-          <hlm-menu class="min-w-[12rem] print:hidden -mt-1 rounded-t-none">
-            <hlm-menu-group>
-              <button hlmMenuItem (click)="_service.exportRoster('ical', e.roster.id)">
+          <hlm-dropdown-menu class="min-w-[12rem] print:hidden -mt-1 rounded-t-none">
+            <hlm-dropdown-menu-group>
+              <button hlmDropdownMenuItem (click)="_service.exportRoster('ical', e.roster.id)">
                 Als iCal herunterladen
               </button>
-              <button hlmMenuItem (click)="_service.exportRoster('pdf', e.roster.id)">
+              <button hlmDropdownMenuItem (click)="_service.exportRoster('pdf', e.roster.id)">
                 Als PDF herunterladen
               </button>
-              <button hlmMenuItem (click)="_service.exportRoster('html', e.roster.id)">
+              <button hlmDropdownMenuItem (click)="_service.exportRoster('html', e.roster.id)">
                 Als HTML herunterladen
               </button>
-            </hlm-menu-group>
-            <hlm-menu-separator />
-            <hlm-menu-group>
-              <button hlmMenuItem disabled>
+            </hlm-dropdown-menu-group>
+            <hlm-dropdown-menu-separator />
+            <hlm-dropdown-menu-group>
+              <button hlmDropdownMenuItem disabled>
                 Als Link verschicken
               </button>
-              <button hlmMenuItem disabled>
+              <button hlmDropdownMenuItem disabled>
                 Als E-Mail verschicken
               </button>
-            </hlm-menu-group>
-          </hlm-menu>
+            </hlm-dropdown-menu-group>
+          </hlm-dropdown-menu>
         </ng-template>
 
         <ng-template #menu4>
-          <hlm-menu class="w-56">
-            <hlm-menu-label>Aktionen</hlm-menu-label>
-            <hlm-menu-separator />
-            <hlm-menu-group>
-              <button hlmMenuItem [routerLink]="['./view', e.roster.id]">
-                <hlm-icon name="lucideEye" hlmMenuIcon />
+          <hlm-dropdown-menu class="w-56">
+            <hlm-dropdown-menu-label>Aktionen</hlm-dropdown-menu-label>
+            <hlm-dropdown-menu-separator />
+            <hlm-dropdown-menu-group>
+              <button hlmDropdownMenuItem [routerLink]="['./view', e.roster.id]">
+                <ng-icon name="lucideEye" />
                 <span>Anzeigen</span>
               </button>
 
-              <button hlmMenuItem [brnMenuTriggerFor]="exportMenu">
-                <hlm-icon name="lucideDownload" hlmMenuIcon />
+              <button hlmDropdownMenuItem [hlmDropdownMenuTrigger]="exportMenu">
+                <ng-icon name="lucideDownload" />
 
                 Exportieren...
-                <hlm-menu-item-sub-indicator />
+                <hlm-dropdown-menu-item-sub-indicator />
               </button>
-            </hlm-menu-group>
+            </hlm-dropdown-menu-group>
 
-            <hlm-menu-separator />
+            <hlm-dropdown-menu-separator />
             @if (_isAdmin()) {
-            <hlm-menu-group>
-              <button hlmMenuItem (click)="sendPreview(e.roster)">
-                <hlm-icon name="lucideSend" hlmMenuIcon />
+            <hlm-dropdown-menu-group>
+              <button hlmDropdownMenuItem (click)="sendPreview(e.roster)">
+                <ng-icon name="lucideSend" />
                 <span>Per Mail senden</span>
               </button>
 
-              <button hlmMenuItem [routerLink]="['./plan', e.roster.id]">
-                <hlm-icon name="lucidePencil" hlmMenuIcon />
+              <button hlmDropdownMenuItem [routerLink]="['./plan', e.roster.id]">
+                <ng-icon name="lucidePencil" />
                 <span>Bearbeiten</span>
               </button>
 
-              <button hlmMenuItem (click)="approve(e.roster.id)">
-                <hlm-icon name="lucideCheck" hlmMenuIcon />
+              <button hlmDropdownMenuItem (click)="approve(e.roster.id)">
+                <ng-icon name="lucideCheck" />
                 <span>Freigeben</span>
               </button>
-              <hlm-menu-separator />
-              <button hlmMenuItem class="text-destructive hover:text-destructive" [brnAlertDialogTriggerFor]="dialog">
-                <hlm-icon name="lucideTrash2" hlmMenuIcon />
+              <hlm-dropdown-menu-separator />
+              <button hlmDropdownMenuItem class="text-destructive hover:text-destructive" [hlmAlertDialogTriggerFor]="dialog">
+                <ng-icon name="lucideTrash2" />
                 <span>Löschen</span>
               </button>
-            </hlm-menu-group>
+            </hlm-dropdown-menu-group>
             }
-          </hlm-menu>
+          </hlm-dropdown-menu>
         </ng-template>
-      </hlm-td>
-    </brn-column-def>
+      </cdk-cell>
+    </ng-container>
 
-  </brn-table>
+  <cdk-header-row tkdHeaderRow *cdkHeaderRowDef="_displayedColumns(); sticky: true" />
+  <cdk-row tkdRow *cdkRowDef="let row; columns: _displayedColumns()" />
+</cdk-table>
 
 </div>

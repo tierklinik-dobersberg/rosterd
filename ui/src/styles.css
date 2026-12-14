@@ -1,13 +1,98 @@
 /* You can add global styles to this file, and also import other style files */
-@tailwind base;
-@tailwind utilities;
-@tailwind variants;
-@tailwind components;
+@import "tailwindcss";
+@import "@spartan-ng/brain/hlm-tailwind-preset.css";
 
-@import "~@tierklinik-dobersberg/tailwind/theme.css";
+/* scan the generated spartan helm components and the shared component library */
+@source "../libs/ui";
+@source "../node_modules/@tierklinik-dobersberg/angular";
+
+/*
+ * Theme colors, taken from @tierklinik-dobersberg/tailwind/theme.css.
+ *
+ * The shared theme defines the colors as raw HSL triplets (Tailwind v3 style)
+ * while the spartan-ng helm components expect complete color values (they use
+ * them in e.g. color-mix()), so the values are wrapped in hsl() here.
+ */
+:root {
+  --font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(240 10% 3.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(240 10% 3.9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(240 10% 3.9%);
+  --primary: hsl(240 5.9% 10%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(240 4.8% 95.9%);
+  --secondary-foreground: hsl(240 5.9% 10%);
+  --muted: hsl(240 4.8% 95.9%);
+  --muted-foreground: hsl(240 3.8% 46.1%);
+  --accent: hsl(240 4.8% 95.9%);
+  --accent-foreground: hsl(240 5.9% 10%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(240 5.9% 90%);
+  --input: hsl(240 5.9% 90%);
+  --ring: hsl(240 5.9% 10%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240 10% 3.9%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(240 10% 3.9%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(240 10% 3.9%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(240 5.9% 10%);
+  --secondary: hsl(240 3.7% 15.9%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(240 3.7% 15.9%);
+  --muted-foreground: hsl(240 5% 64.9%);
+  --accent: hsl(240 3.7% 15.9%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(240 3.7% 15.9%);
+  --input: hsl(240 3.7% 15.9%);
+  --ring: hsl(240 4.9% 83.9%);
+}
+
+@theme inline {
+  /* not mapped by the spartan preset */
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+@theme {
+  /* breakpoints from @tierklinik-dobersberg/tailwind/breakpoints (sm - 2xl match the tailwind defaults) */
+  --breakpoint-xs: 320px;
+
+  --font-weight-light: 200;
+  --font-weight-normal: 300;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+}
+
+/* Tailwind v4 changed the default border color to currentcolor, keep the v3 behavior */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 html, body {
-  font-family: "Lexend", sans-serif;
+  font-family: var(--font-sans);
   font-optical-sizing: auto;
   font-size: 15px;
   @apply font-normal;

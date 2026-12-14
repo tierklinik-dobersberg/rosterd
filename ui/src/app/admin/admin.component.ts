@@ -1,21 +1,17 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmDialogImports, HlmDialogService } from '@spartan-ng/helm/dialog';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
+import { TkdTableImports } from '../common/table/table';
 import { ChangeDetectionStrategy, Component, OnInit, TrackByFunction, computed, inject, model, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ConnectError } from '@connectrpc/connect';
 import { lucideCopy, lucideListPlus, lucideMoreVertical, lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
-import { BrnAlertDialogModule } from '@spartan-ng/ui-alertdialog-brain';
-import { BrnDialogModule } from '@spartan-ng/ui-dialog-brain';
-import { BrnMenuTriggerDirective } from '@spartan-ng/ui-menu-brain';
-import { BrnTableModule } from '@spartan-ng/ui-table-brain';
-import { HlmAlertDialogModule } from '@tierklinik-dobersberg/angular/alertdialog';
-import { HlmBadgeModule } from '@tierklinik-dobersberg/angular/badge';
-import { HlmButtonDirective } from '@tierklinik-dobersberg/angular/button';
 import { injectRoleService, injectWorkShiftService } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule, HlmDialogService } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmMenuModule } from '@tierklinik-dobersberg/angular/menu';
 import { DaytimePipe, RoleListPipe, WorkDayPipe } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmSpinnerModule } from '@tierklinik-dobersberg/angular/spinner';
-import { HlmTableModule } from '@tierklinik-dobersberg/angular/table';
 import { CreateWorkShiftRequest, WorkShift } from '@tierklinik-dobersberg/apis/roster/v1';
 import { Role } from '@tierklinik-dobersberg/apis/idm/v1'
 import { toast } from 'ngx-sonner';
@@ -66,19 +62,15 @@ const sortFns: {
     DaytimePipe,
     WorkDayPipe,
     RoleListPipe,
-    HlmButtonDirective,
-    HlmMenuModule,
-    HlmIconModule,
-    BrnMenuTriggerDirective,
-    HlmAlertDialogModule,
-    BrnAlertDialogModule,
-    HlmTableModule,
-    BrnTableModule,
-    HlmBadgeModule,
+    HlmButtonImports,
+    HlmDropdownMenuImports,
+    NgIcon,
+    HlmAlertDialogImports,
+    TkdTableImports,
+    HlmBadgeImports,
     TkdTableSortColumnComponent,
-    HlmSpinnerModule,
-    HlmDialogModule,
-    BrnDialogModule,
+    HlmSpinnerImports,
+    HlmDialogImports,
   ],
   templateUrl: './admin.component.html',
   providers: provideIcons({
@@ -90,6 +82,7 @@ const sortFns: {
   }),
   styles: [
     `
+    @reference "../../styles.css";
     :host {
       @apply flex flex-col overflow-hidden flex-grow;
     }
@@ -246,7 +239,6 @@ export class AdminComponent implements OnInit {
       .open(WorkshiftsComponent, {
         context: shift,
         contentClass: 'max-w-[unset]',
-        closeOnBackdropClick: false,
         closeOnOutsidePointerEvents: false,
       })
       .closed$

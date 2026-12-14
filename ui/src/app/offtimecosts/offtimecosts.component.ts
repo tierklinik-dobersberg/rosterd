@@ -1,3 +1,16 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
+import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmDialogImports, HlmDialogService } from '@spartan-ng/helm/dialog';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
+import { TkdTableImports } from '../common/table/table';
+import { HlmTooltipImports } from '@spartan-ng/helm/tooltip';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, TrackByFunction, computed, inject, model, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -5,27 +18,8 @@ import { RouterModule } from '@angular/router';
 import { ConnectError } from '@connectrpc/connect';
 import { NgIconsModule } from '@ng-icons/core';
 import { lucideAlertTriangle, lucideListPlus, lucideMoreVertical, lucideTrash2 } from '@ng-icons/lucide';
-import { BrnAlertDialogModule } from '@spartan-ng/ui-alertdialog-brain';
-import { BrnDialogModule } from '@spartan-ng/ui-dialog-brain';
-import { BrnMenuTriggerDirective } from '@spartan-ng/ui-menu-brain';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
-import { BrnTableModule } from '@spartan-ng/ui-table-brain';
-import { BrnTooltipModule } from '@spartan-ng/ui-tooltip-brain';
-import { HlmAlertModule } from '@tierklinik-dobersberg/angular/alert';
-import { HlmAlertDialogModule } from '@tierklinik-dobersberg/angular/alertdialog';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmBadgeModule } from '@tierklinik-dobersberg/angular/badge';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
 import { injectOfftimeService } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule, HlmDialogService } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
-import { HlmMenuModule } from '@tierklinik-dobersberg/angular/menu';
 import { DisplayNamePipe, DurationPipe, ToUserPipe } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
-import { HlmSpinnerModule } from '@tierklinik-dobersberg/angular/spinner';
-import { HlmTableModule } from '@tierklinik-dobersberg/angular/table';
-import { HlmTooltipModule } from '@tierklinik-dobersberg/angular/tooltip';
 import { OffTimeCosts, UserOffTimeCosts } from '@tierklinik-dobersberg/apis/roster/v1';
 import { Profile } from '@tierklinik-dobersberg/apis/idm/v1';
 import { toast } from 'ngx-sonner';
@@ -96,41 +90,34 @@ const sortFunctions: { [key in Columns]?: OffTimeCostSortFunc } = {
     FormsModule,
     RouterModule,
     NgIconsModule,
-    HlmAvatarModule,
-
-    HlmIconModule,
-    HlmButtonModule,
-    HlmDialogModule,
-    HlmMenuModule,
-    BrnMenuTriggerDirective,
-    BrnDialogModule,
-    HlmTableModule,
-    HlmAlertModule,
-    HlmAlertDialogModule,
-    BrnAlertDialogModule,
-    BrnTableModule,
-    BrnSelectModule,
-    HlmSelectModule,
-    HlmInputModule,
-    HlmBadgeModule,
-    HlmTooltipModule,
-    BrnTooltipModule,
+    HlmAvatarImports,
+    NgIcon,
+    HlmButtonImports,
+    HlmDialogImports,
+    HlmDropdownMenuImports,
+    TkdTableImports,
+    HlmAlertImports,
+    HlmAlertDialogImports,
+    HlmSelectImports,
+    HlmInputImports,
+    HlmBadgeImports,
+    HlmTooltipImports,
     DisplayNamePipe,
     UserLetterPipe,
     DurationPipe,
     ToUserPipe,
-    HlmSpinnerModule,
+    HlmSpinnerImports,
     TkdTableSortColumnComponent,
     TkdContainerSizeClassDirective,
     TkdEmptyTableComponent,
     OffTimeCostFilterComponent,
-    TkdEmptyTableComponent,
     UserAvatarPipe,
   ],
   providers: provideIcons({ lucideListPlus, lucideMoreVertical, lucideTrash2, lucideAlertTriangle }),
   templateUrl: './offtimecosts.component.html',
   styles: [
     `
+    @reference "../../styles.css";
     :host {
       @apply flex flex-col overflow-hidden flex-grow;
     }
@@ -295,7 +282,6 @@ export class OfftimecostsComponent implements OnInit {
 
   protected readonly trackEntries: TrackByFunction<CostEntry> = (_, e) => e.cost.id;
 
-
   ngOnInit(): void {
     this._loading.set(true);
 
@@ -329,7 +315,6 @@ export class OfftimecostsComponent implements OnInit {
 
   openCreateDialog() {
     this.dialog.open(CreatecostsComponent, {
-      closeOnBackdropClick: false,
       closeOnOutsidePointerEvents: false,
     })
       .closed$

@@ -1,34 +1,31 @@
+import { selectLabels } from '../../common/select-labels';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { HlmPopoverImports } from '@spartan-ng/helm/popover';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, model, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PartialMessage } from '@bufbuild/protobuf';
 import { ConnectError } from '@connectrpc/connect';
 import { lucideXCircle } from '@ng-icons/lucide';
-import { BrnDialogModule, BrnDialogRef } from '@spartan-ng/ui-dialog-brain';
-import { BrnPopoverModule } from '@spartan-ng/ui-popover-brain';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
-import { BrnSeparatorModule } from '@spartan-ng/ui-separator-brain';
-import { HlmBadgeModule } from '@tierklinik-dobersberg/angular/badge';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
-import { HlmCheckboxModule } from '@tierklinik-dobersberg/angular/checkbox';
 import { injectRoleService, injectWorkShiftService } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
-import { HlmLabelModule } from '@tierklinik-dobersberg/angular/label';
 import { DaytimePipe, DurationPipe } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmPopoverModule } from '@tierklinik-dobersberg/angular/popover';
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
-import { HlmSeparatorModule } from '@tierklinik-dobersberg/angular/separator';
 import { getDaySeconds } from '@tierklinik-dobersberg/angular/utils/date';
 import { Role } from '@tierklinik-dobersberg/apis/idm/v1';
 import { CreateWorkShiftRequest, Daytime, UpdateWorkShiftRequest, WorkShift } from '@tierklinik-dobersberg/apis/roster/v1';
 import { toast } from 'ngx-sonner';
-import { TkdErrorMessagesComponent } from 'src/app/common/error-messages';
+import { TkdErrorMessagesComponent } from '../../common/error-messages';
 import { DurationValidatorDirective } from '@tierklinik-dobersberg/angular/validators';
-import { TkdRoster2Module } from 'src/app/roster2/roster2.module';
-import { Duration } from 'src/duration';
-
+import { TkdRoster2Module } from '../../roster2/roster2.module';
+import { Duration } from '../../../duration';
 
 @Component({
   standalone: true,
@@ -38,23 +35,17 @@ import { Duration } from 'src/duration';
     DaytimePipe,
     DurationPipe,
     DurationValidatorDirective,
-
-    HlmInputModule,
-    HlmButtonModule,
-    HlmLabelModule,
-    HlmBadgeModule,
-    HlmSelectModule,
-    BrnSelectModule,
-    HlmInputModule,
+    HlmInputImports,
+    HlmButtonImports,
+    HlmLabelImports,
+    HlmBadgeImports,
+    HlmSelectImports,
     TkdErrorMessagesComponent,
-    HlmPopoverModule,
-    BrnPopoverModule,
-    HlmDialogModule,
-    HlmCheckboxModule,
-    BrnDialogModule,
-    BrnSeparatorModule,
-    HlmSeparatorModule,
-    HlmIconModule,
+    HlmPopoverImports,
+    HlmDialogImports,
+    HlmCheckboxImports,
+    HlmSeparatorImports,
+    NgIcon,
   ],
   providers: [
     ...provideIcons({lucideXCircle})
@@ -63,6 +54,10 @@ import { Duration } from 'src/duration';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkshiftsComponent implements OnInit {
+  protected readonly _holidayLabels = selectLabels<boolean>(onHoliday => onHoliday ? 'Urlaub' : 'Regulär');
+  protected readonly _roleLabels = selectLabels<string>(id => this._roles().find(role => role.id === id)?.name);
+  protected readonly _dayLabels = selectLabels<number>(day => ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][day]);
+
   private readonly workShiftService = injectWorkShiftService();
   private readonly roleService = injectRoleService();
   private readonly dialogRef = inject(BrnDialogRef);
@@ -174,10 +169,8 @@ export class WorkshiftsComponent implements OnInit {
       return
     }
 
-
     this.removeTag(tags[tags.length - 1]);
   }
-
 
   protected addTag(event: KeyboardEvent) {
     this._tags.set([

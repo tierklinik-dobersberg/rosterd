@@ -10,30 +10,29 @@
   <div class="flex flex-row justify-end items-center gap-4">
     <app-cost-filter [(filter)]="_filter" [profiles]="_profiles()" #filter />
     <button hlmBtn variant="default" (click)="openCreateDialog()">
-      <hlm-icon name="lucideListPlus" size="sm" class="mr-2"></hlm-icon>
+      <ng-icon name="lucideListPlus" size="16px" class="mr-2"></ng-icon>
       Abwesenheit eintragen
     </button>
   </div>
 </div>
 
-<brn-table hlm class="@container border mt-4 block min-h-[335px] overflow-auto rounded-md"
-  [dataSource]="_filteredAndSorted()" [fixedLayout]="true" [trackBy]="trackEntries" stickyHeader
-  [displayedColumns]="_displayedColumns()">
+<cdk-table tkdTable class="@container border mt-4 block min-h-[335px] overflow-auto rounded-md"
+  [dataSource]="_filteredAndSorted()" [fixedLayout]="true" [trackBy]="trackEntries">
 
-  <tkd-empty-table brnNoDataRow [filter]="filter" [totalCount]="_totalCount()" [filteredCount]="_filteredCount()" />
+  <tkd-empty-table *cdkNoDataRow [filter]="filter" [totalCount]="_totalCount()" [filteredCount]="_filteredCount()" />
 
-  <brn-column-def [name]="columns.User" class="flex-[1_1_8rem] w-0 min-w-[8rem] @[934px]:flex-[0_0_240px]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.User">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[1_1_8rem] w-0 min-w-[8rem] @[934px]:flex-[0_0_240px]">
       <tkd-sort-th [(current)]="_sort">
         Mitarbeiter
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[1_1_8rem] w-0 min-w-[8rem] @[934px]:flex-[0_0_240px]">
       @if (e.profile; as user) {
       <span class="inline-flex flex-row flex-nowrap gap-2 items-center text-ellipsis overflow-hidden">
 
-        <hlm-avatar variant="medium" [class.hidden]="!container.sm()">
+        <hlm-avatar size="default" [class.hidden]="!container.sm()">
           <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
           <span hlmAvatarFallback>{{ user | userLetter }}</span>
         </hlm-avatar>
@@ -43,51 +42,51 @@
       } @else {
       <span class="font-medium text-primary/50">N/A</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Date" class="flex-[0_0_7rem] w-0 @[450px]:flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Date">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[0_0_7rem] w-0 @[450px]:flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Datum
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[0_0_7rem] w-0 @[450px]:flex-[0_0_10rem]">
       {{ e.cost.date?.toDate() | date:'mediumDate'}}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Duration" class="flex-[0_0_5rem] w-0 @[450px]:flex-[0_0_7rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Duration">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[0_0_5rem] w-0 @[450px]:flex-[0_0_7rem]">
       <tkd-sort-th [(current)]="_sort">
         Zeit
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[0_0_5rem] w-0 @[450px]:flex-[0_0_7rem]">
       {{e.cost.costs!.seconds > 0 ? '+' : ''}}{{ e.cost.costs | duration:'default-hours'}}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Type" class="flex-[0_0_7rem] w-0">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Type">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[0_0_7rem] w-0">
       <tkd-sort-th [(current)]="_sort">
         Art
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[0_0_7rem] w-0">
       {{ e.cost.isVacation ? 'Urlaub' : 'ZA' }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Reason" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Reason">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       Grund
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_10rem]">
       @switch (e.cost.rosterId ? 'roster' : (e.cost.offtimeId ? 'offtime' : '')) {
       @case ('roster') {
       <span hlmBadge variant="default" [routerLink]="['/roster/view', e.cost.rosterId]">Dienstplan</span>
@@ -101,53 +100,53 @@
       </span>
       }
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Comment" class="flex-[1_0_8rem] w-0">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Comment">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[1_0_8rem] w-0">
       Bemerkung
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[1_0_8rem] w-0">
       {{ e.cost.comment }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.CreatedAt" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.CreatedAt">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Erstellt am
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_10rem]">
       {{ e.cost.createdAt?.toDate() | date:'mediumDate' }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.CreatedBy" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.CreatedBy">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Erstellt von
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_10rem]">
       {{ e.cost.creatorId | toUser:_profiles() | displayName }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Actions" class="flex-[0_0_2rem] p-0">
-    <hlm-th *brnHeaderDef></hlm-th>
+  <ng-container [cdkColumnDef]="columns.Actions">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[0_0_2rem] p-0"></cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
-      <button hlmBtn variant="ghost" size="icon" [brnMenuTriggerFor]="menu4">
-        <hlm-icon name="lucideMoreVertical" size="sm" />
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[0_0_2rem] p-0">
+      <button hlmBtn variant="ghost" size="icon" [hlmDropdownMenuTrigger]="menu4">
+        <ng-icon name="lucideMoreVertical" size="16px" />
       </button>
 
       <hlm-alert-dialog #dialog>
-        <hlm-alert-dialog-content *brnAlertDialogContent="let ctx">
+        <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
           <hlm-alert-dialog-header>
             <h3 hlmAlertDialogTitle>Eintrag wirklich löschen?</h3>
             <p hlmAlertDialogDescription>
@@ -164,21 +163,23 @@
       </hlm-alert-dialog>
 
       <ng-template #menu4>
-        <hlm-menu class="w-56">
-          <hlm-menu-label>Aktionen</hlm-menu-label>
-          <hlm-menu-separator />
-          <hlm-menu-group>
-            <button hlmMenuItem class="text-destructive hover:text-destructive" [brnAlertDialogTriggerFor]="dialog">
-              <hlm-icon name="lucideTrash2" hlmMenuIcon />
+        <hlm-dropdown-menu class="w-56">
+          <hlm-dropdown-menu-label>Aktionen</hlm-dropdown-menu-label>
+          <hlm-dropdown-menu-separator />
+          <hlm-dropdown-menu-group>
+            <button hlmDropdownMenuItem class="text-destructive hover:text-destructive" [hlmAlertDialogTriggerFor]="dialog">
+              <ng-icon name="lucideTrash2" />
               <span>Löschen</span>
             </button>
-          </hlm-menu-group>
-        </hlm-menu>
+          </hlm-dropdown-menu-group>
+        </hlm-dropdown-menu>
       </ng-template>
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-</brn-table>
+  <cdk-header-row tkdHeaderRow *cdkHeaderRowDef="_displayedColumns(); sticky: true" />
+  <cdk-row tkdRow *cdkRowDef="let row; columns: _displayedColumns()" />
+</cdk-table>
 
 <p class="flex justify-end items-start text-sm text-primary/75 font-medium mt-4 gap-1 w-full">
   @if (_loading()) {
@@ -188,24 +189,15 @@
   </span>
   } @else {
   @if (_totalCount() - _filteredCount(); as diff) {
-  <hlm-tooltip>
-    <button hlmTooltipTrigger hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
+      <button [hlmTooltip]="'Klicke um den Filter zurück zu setzten'" hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
       (click)="filter.reset()">
       {{ _totalCount() - diff }} gefilterte Ergebnisse von {{ _totalCount() }}
     </button>
-    <span *brnTooltipContent>
-      Klicke um den Filter zurück zu setzten
-    </span>
-  </hlm-tooltip>
   } @else {
-  <hlm-tooltip>
-    <button hlmTooltipTrigger hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
+      <button [hlmTooltip]="'Klicke um die Ergbnisse zu filtern'" hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
       (click)="filter.open()">
       {{ _totalCount() }} Ergebnisse
     </button>
-
-    <span *brnTooltipContent>Klicke um die Ergbnisse zu filtern</span>
-  </hlm-tooltip>
   }
   }
 </p>

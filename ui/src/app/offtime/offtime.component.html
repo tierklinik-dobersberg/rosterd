@@ -8,31 +8,28 @@
 
     <!--<button hlmBtn [routerLink]="['create']">-->
     <button hlmBtn (click)="openOfftimeDialog()">
-      <hlm-icon name="lucideListPlus" size="sm" class="mr-2" />
+      <ng-icon name="lucideListPlus" size="16px" class="mr-2" />
       Antrag erstellen
     </button>
   </div>
 </header>
 
-<brn-table hlm class="border mt-4 block min-h-[335px] overflow-auto rounded-md @container"
-  [dataSource]="_filteredAndSortedEntries()" [fixedLayout]="true" [trackBy]="trackEntry" stickyHeader
-  [displayedColumns]="_displayedColumns()">
+<cdk-table tkdTable class="border mt-4 block min-h-[335px] overflow-auto rounded-md @container"
+  [dataSource]="_filteredAndSortedEntries()" [fixedLayout]="true" [trackBy]="trackEntry">
 
-  <tkd-empty-table brnNoDataRow [totalCount]="0" [filteredCount]="_filteredCount()" />
+  <tkd-empty-table *cdkNoDataRow [totalCount]="0" [filteredCount]="_filteredCount()" />
 
-  <brn-column-def [name]="columns.User"
-    class="w-0 flex-[1_1_8rem] min-w-[8rem] @[934px]:flex-[0_0_12rem] @[1010px]:flex-[0_0_15rem]">
-    <hlm-th *brnHeaderDef truncate>
-      <tkd-sort-th [(current)]="_sort">
+  <ng-container [cdkColumnDef]="columns.User">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[1_1_8rem] min-w-[8rem] @[934px]:flex-[0_0_12rem] @[1010px]:flex-[0_0_15rem]">
+      <tkd-sort-th truncate [(current)]="_sort">
         Benutzer
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" truncate>
-      @if ( (e.requestorId | toUser:_profiles()); as user ) {
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[1_1_8rem] min-w-[8rem] @[934px]:flex-[0_0_12rem] @[1010px]:flex-[0_0_15rem]"><span class="flex-1 truncate">@if ( (e.requestorId | toUser:_profiles()); as user ) {
       <span class="flex flex-row flex-nowrap gap-2 items-center w-full text-ellipsis overflow-hidden">
 
-        <hlm-avatar variant="medium">
+        <hlm-avatar size="default">
           <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
           <span hlmAvatarFallback>{{ user | userLetter }}</span>
         </hlm-avatar>
@@ -41,65 +38,59 @@
       </span>
       } @else {
       N/A
-      }
-    </hlm-td>
-  </brn-column-def>
+      }</span></cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.From" class="w-0 flex-[0_0_7rem] @[500px]:flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef [truncate]="false">
+  <ng-container [cdkColumnDef]="columns.From">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_7rem] @[500px]:flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Von
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" [truncate]="false">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_7rem] @[500px]:flex-[0_0_10rem]">
       {{ e.from.toDate() | date:'short'}}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.To" class="w-0 flex-[0_0_7rem] @[500px]:flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.To">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_7rem] @[500px]:flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Bis
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" class="whitespace-normal">
+    <cdk-cell *cdkCellDef="let e" class="whitespace-normal" tkdTd="w-0 flex-[0_0_7rem] @[500px]:flex-[0_0_10rem]">
       {{ e.to.toDate() | date:'short'}}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Type" class="w-0 flex-[0_0_5rem] @[800px]:flex-[0_0_7rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Type">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_5rem] @[800px]:flex-[0_0_7rem]">
       <tkd-sort-th [(current)]="_sort">
         Art
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" truncate>
-      {{ e.type === types.VACATION ? 'Urlaub' : (e.type === types.TIME_OFF ?
-      'Z/A' : 'Auto') }}
-    </hlm-td>
-  </brn-column-def>
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_5rem] @[800px]:flex-[0_0_7rem]"><span class="flex-1 truncate">{{ e.type === types.VACATION ? 'Urlaub' : (e.type === types.TIME_OFF ?
+      'Z/A' : 'Auto') }}</span></cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Description" class="w-0 flex-[1_0_10rem]">
-    <hlm-th *brnHeaderDef truncate>Beschreibung</hlm-th>
-    <hlm-td *brnCellDef="let e" truncate>
-      {{ e.description }}
-    </hlm-td>
-  </brn-column-def>
+  <ng-container [cdkColumnDef]="columns.Description">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[1_0_10rem]"><span class="flex-1 truncate">Beschreibung</span></cdk-header-cell>
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[1_0_10rem]"><span class="flex-1 truncate">{{ e.description }}</span></cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Approval" class="w-0 flex-[0_0_9rem] @[1190px]:flex-[0_0_12rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Approval">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_9rem] @[1190px]:flex-[0_0_12rem]">
       <tkd-sort-th [(current)]="_sort">
         Freigabe
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_9rem] @[1190px]:flex-[0_0_12rem]">
       @if (e.approval) {
-      <hlm-tooltip>
-        <div hlmTooltipTrigger class="inline-block w-[fit-content] overflow-hidden">
+              <div [hlmTooltip]="tooltip1" class="inline-block w-[fit-content] overflow-hidden">
           @if (e.approval.approved) {
           <span hlmBadge variant="outline">Genehmigt</span>
           }
@@ -113,7 +104,7 @@
             {{ e.approval.approvedAt!.toDate() | date:'shortDate'}}
           </span>
         </div>
-        <div *brnTooltipContent class="flex flex-row gap-1 items-center">
+<ng-template #tooltip1><div class="flex flex-row gap-1 items-center">
           @if (e.approval.comment) {
           <span class="text-primary underline">{{ e.approval.approverId | toUser:_profiles() | displayName }}:</span>
           <span class="no-underline">{{e.approval.comment}}</span>
@@ -121,38 +112,37 @@
           <span class="text-primary/50 italic">{{ e.approval.approverId | toUser:_profiles() | displayName }} hat
             keinen Kommentar hinterlassen </span>
           }
-        </div>
-      </hlm-tooltip>
+        </div></ng-template>
       } @else {
       <span class="text-primary/50 font-bold">N/A</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.CreatedAt" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.CreatedAt">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Erstellt am
       </tkd-sort-th>
-    </hlm-th>
-    <hlm-td *brnCellDef="let e">
+    </cdk-header-cell>
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_10rem]">
       {{ e.createdAt!.toDate() | date:'short'}}<br />
       @if (e.requestorId !== e.creatorId) {
       <span class="text-xs text-secondary">(von
         {{ e.creatorId | toUser:_profiles() | displayName }})</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Actions" class="w-12 {{ container.md() ? '': 'p-0' }}">
-    <hlm-th *brnHeaderDef></hlm-th>
-    <hlm-td *brnCellDef="let e">
-      <button hlmBtn variant="ghost" size="icon" [brnMenuTriggerFor]="menu4">
-        <hlm-icon name="lucideMoreVertical" size="sm" />
+  <ng-container [cdkColumnDef]="columns.Actions">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-12 {{ container.md() ? '': 'p-0' }}"></cdk-header-cell>
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-12 {{ container.md() ? '': 'p-0' }}">
+      <button hlmBtn variant="ghost" size="icon" [hlmDropdownMenuTrigger]="menu4">
+        <ng-icon name="lucideMoreVertical" size="16px" />
       </button>
 
       <hlm-alert-dialog #dialog>
-        <hlm-alert-dialog-content *brnAlertDialogContent="let ctx">
+        <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
           <hlm-alert-dialog-header>
             <h3 hlmAlertDialogTitle>Antrag wirklich löschen?</h3>
             <p hlmAlertDialogDescription>
@@ -170,36 +160,38 @@
       </hlm-alert-dialog>
 
       <ng-template #menu4>
-        <hlm-menu class="w-56">
-          <hlm-menu-label>Aktionen</hlm-menu-label>
-          <hlm-menu-separator />
-          <hlm-menu-group>
-            <button hlmMenuItem (click)="approveOrRejectConfirmation(true, e)" [brnAlertDialogTriggerFor]="approval">
-              <hlm-icon name="lucideCheckCircle" hlmMenuIcon />
+        <hlm-dropdown-menu class="w-56">
+          <hlm-dropdown-menu-label>Aktionen</hlm-dropdown-menu-label>
+          <hlm-dropdown-menu-separator />
+          <hlm-dropdown-menu-group>
+            <button hlmDropdownMenuItem (click)="approveOrRejectConfirmation(true, e)" [hlmAlertDialogTriggerFor]="approval">
+              <ng-icon name="lucideCheckCircle" />
               <span>Genehmigen</span>
             </button>
 
-            <button hlmMenuItem (click)="approveOrRejectConfirmation(false, e)" [brnAlertDialogTriggerFor]="approval">
-              <hlm-icon name="lucideXCircle" hlmMenuIcon />
+            <button hlmDropdownMenuItem (click)="approveOrRejectConfirmation(false, e)" [hlmAlertDialogTriggerFor]="approval">
+              <ng-icon name="lucideXCircle" />
               <span>Ablehnen</span>
             </button>
 
-            <button hlmMenuItem (click)="openOfftimeDialog(e)">
-              <hlm-icon name="lucidePencil" hlmMenuIcon />
+            <button hlmDropdownMenuItem (click)="openOfftimeDialog(e)">
+              <ng-icon name="lucidePencil" />
               <span>Bearbeiten</span>
             </button>
 
-            <button hlmMenuItem class="text-destructive hover:text-destructive" [brnAlertDialogTriggerFor]="dialog">
-              <hlm-icon name="lucideTrash2" hlmMenuIcon />
+            <button hlmDropdownMenuItem class="text-destructive hover:text-destructive" [hlmAlertDialogTriggerFor]="dialog">
+              <ng-icon name="lucideTrash2" />
               <span>Löschen</span>
             </button>
-          </hlm-menu-group>
-        </hlm-menu>
+          </hlm-dropdown-menu-group>
+        </hlm-dropdown-menu>
       </ng-template>
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-</brn-table>
+  <cdk-header-row tkdHeaderRow *cdkHeaderRowDef="_displayedColumns(); sticky: true" />
+  <cdk-row tkdRow *cdkRowDef="let row; columns: _displayedColumns()" />
+</cdk-table>
 
 <p class="flex justify-end items-start text-sm text-primary/75 font-medium mt-4 gap-1 w-full">
 
@@ -210,31 +202,22 @@
   </span>
   } @else {
   @if (_totalCount() - _filteredCount(); as diff) {
-  <hlm-tooltip>
-    <button hlmTooltipTrigger hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
+      <button [hlmTooltip]="'Klicke um den Filter zurück zu setzten'" hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
       (click)="filter.reset()">
       {{ _totalCount() - diff }} gefilterte Ergebnisse von {{ _totalCount() }}
     </button>
-    <span *brnTooltipContent>
-      Klicke um den Filter zurück zu setzten
-    </span>
-  </hlm-tooltip>
   } @else {
-  <hlm-tooltip>
-    <button hlmTooltipTrigger hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
+      <button [hlmTooltip]="'Klicke um die Ergbnisse zu filtern'" hlmBadge variant="outline" class="hover:bg-secondary hover:text-secondary-foreground"
       (click)="filter.open()">
       {{ _totalCount() }} Ergebnisse
     </button>
-
-    <span *brnTooltipContent>Klicke um die Ergbnisse zu filtern</span>
-  </hlm-tooltip>
   }
   }
 </p>
 
 
 <hlm-alert-dialog #approval>
-  <hlm-alert-dialog-content *brnAlertDialogContent="let ctx">
+  <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
     <hlm-alert-dialog-header>
       <h3 hlmAlertDialogTitle>Bestätigung erforderlich</h3>
       <p hlmAlertDialogDescription>
@@ -243,7 +226,7 @@
     </hlm-alert-dialog-header>
 
     @if (!!approvalModalEntry) {
-    <brn-separator hlmSeparator decorative class="mt-8" />
+    <hlm-separator decorative class="mt-8" />
 
     <table class="w-full text-sm">
       <tr>
@@ -253,7 +236,7 @@
           <span class="flex flex-row gap-2 justify-start items-center">
             <hlm-avatar
               class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2"
-              variant="medium">
+              size="default">
               <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
               <span hlmAvatarFallback>{{ user | userLetter }}</span>
             </hlm-avatar>
@@ -277,7 +260,7 @@
       </tr>
     </table>
 
-    <brn-separator hlmSeparator decorative class="mb-8" />
+    <hlm-separator decorative class="mb-8" />
     }
 
     <label hlmLabel>

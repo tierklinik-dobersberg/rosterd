@@ -1,8 +1,10 @@
+import { selectLabels } from '../../../common/select-labels';
 import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, computed, effect, inject, model } from "@angular/core";
 import { injectComputedFilterSheetSide } from "@tierklinik-dobersberg/angular/behaviors";
 import { RosterPlannerService } from "../planner.service";
 
 @Component({
+  standalone: false,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'tkd-planner-settings',
   exportAs: 'plannerSettings',
@@ -10,6 +12,8 @@ import { RosterPlannerService } from "../planner.service";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TkdRosterPlannerSettingsComponent {
+  protected readonly _shiftLabels = selectLabels<string>(id => this._shifts().find(shift => shift.id === id)?.name);
+
   private readonly _service = inject(RosterPlannerService);
 
   protected readonly _computedSheetSide = injectComputedFilterSheetSide();

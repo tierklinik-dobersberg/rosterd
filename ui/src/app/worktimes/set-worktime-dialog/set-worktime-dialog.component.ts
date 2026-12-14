@@ -1,43 +1,40 @@
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, model } from "@angular/core";
 import { FormGroup, FormsModule, NgForm } from '@angular/forms';
 import { ConnectError } from '@connectrpc/connect';
-import { BrnDialogModule, BrnDialogRef } from '@spartan-ng/ui-dialog-brain';
-import { BrnSeparatorModule } from '@spartan-ng/ui-separator-brain';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmBadgeDirective } from '@tierklinik-dobersberg/angular/badge';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
-import { HlmCheckboxModule } from '@tierklinik-dobersberg/angular/checkbox';
 import { injectWorktimeSerivce } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
-import { HlmLabelModule } from '@tierklinik-dobersberg/angular/label';
 import { DisplayNamePipe } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmSeparatorModule } from '@tierklinik-dobersberg/angular/separator';
 import { Duration } from '@tierklinik-dobersberg/angular/utils/date';
 import { SetWorkTimeRequest, WorkTime } from '@tierklinik-dobersberg/apis/roster/v1';
 import { Profile  } from '@tierklinik-dobersberg/apis/idm/v1';
 import { toast } from 'ngx-sonner';
-import { TkdErrorMessagesComponent } from 'src/app/common/error-messages';
+import { TkdErrorMessagesComponent } from '../../common/error-messages';
 import { UserAvatarPipe, UserLetterPipe } from '@tierklinik-dobersberg/angular/pipes';
 import { DurationValidatorDirective } from '@tierklinik-dobersberg/angular/validators';
 
 @Component({
   standalone: true,
   imports: [
-    HlmDialogModule,
-    BrnDialogModule,
-    HlmInputModule,
-    HlmButtonModule,
-    HlmCheckboxModule,
-    HlmLabelModule,
+    HlmDialogImports,
+    HlmInputImports,
+    HlmButtonImports,
+    HlmCheckboxImports,
+    HlmLabelImports,
     FormsModule,
     DisplayNamePipe,
     UserLetterPipe,
-    HlmAvatarModule,
-    BrnSeparatorModule,
-    HlmSeparatorModule,
-    HlmBadgeDirective,
+    HlmAvatarImports,
+    HlmSeparatorImports,
+    HlmBadgeImports,
     DurationValidatorDirective,
     TkdErrorMessagesComponent,
     UserAvatarPipe,

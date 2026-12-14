@@ -8,160 +8,159 @@
 
 
   <button hlmBtn (click)="editOrCreate()">
-    <hlm-icon name="lucideListPlus" size="sm" class="mr-2"></hlm-icon>
+    <ng-icon name="lucideListPlus" size="16px" class="mr-2"></ng-icon>
     Schicht hinzufügen
   </button>
 </header>
 
 
-<brn-table hlm class="@container border mt-4 block min-h-[335px] overflow-auto rounded-md"
-  [dataSource]="_sortedShifts()" [fixedLayout]="true" [trackBy]="trackWs" stickyHeader
-  [displayedColumns]="_displayedColumns()">
+<cdk-table tkdTable class="@container border mt-4 block min-h-[335px] overflow-auto rounded-md"
+  [dataSource]="_sortedShifts()" [fixedLayout]="true" [trackBy]="trackWs">
 
-  <brn-column-def [name]="columns.Name" class="w-0 flex-[1_0_8rem] whitespace-nowrap overflow-hidden text-ellipsis">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Name">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[1_0_8rem] whitespace-nowrap overflow-hidden text-ellipsis">
       <tkd-sort-th [(current)]="_sort">
         Name
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[1_0_8rem] whitespace-nowrap overflow-hidden text-ellipsis">
       <div class="flex flex-row items-center gap-2 overflow-hidden text-ellipsis">
         <span class="block w-4 h-4 rounded-full" [style.backgroundColor]="e.color"></span>
         {{ e.name }}
       </div>
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.DisplayName" class="w-0 flex-[0_0_5rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.DisplayName">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_5rem]">
       <tkd-sort-th [(current)]="_sort">
         AN
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_5rem]">
       {{ e.displayName }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Type" class="w-0 flex-[0_0_7rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Type">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_7rem]">
       <tkd-sort-th [(current)]="_sort">
         Typ
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_7rem]">
       @if (e.onHoliday) {
       <span hlmBadge>Urlaub</span>
       } @else {
       <span hlmBadge variant="secondary">Regulär</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Weekdays" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Weekdays">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       Wochentage
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" class="flex-wrap gap-1">
+    <cdk-cell *cdkCellDef="let e" class="flex-wrap gap-1" tkdTd="w-0 flex-[0_0_10rem]">
       @for (day of e.days; track day) {
       <span hlmBadge variant="outline" class="font-mono">{{ [day] | workday }}</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Description" class="w-0 flex-[0_0_15rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Description">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_15rem]">
       Beschreibung
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_15rem]">
       {{ e.description }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Time" class="w-0 flex-[0_0_7rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Time">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_7rem]">
       <tkd-sort-th [(current)]="_sort">
         Zeit
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_7rem]">
       {{ e.from | daytime }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Duration" class="w-0 flex-[0_0_5rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Duration">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_5rem]">
       Dauer
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_5rem]">
       {{ e.duration | duration:'default-hours'}}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Value" class="w-0 flex-[0_0_7.5rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Value">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_7.5rem]">
       <tkd-sort-th [(current)]="_sort">
         Wert
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_7.5rem]">
       {{ (e.timeWorth?.seconds ? e.timeWorth : e.duration) | duration:'default-hours' }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Tags" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Tags">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       Tags
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" class="flex-wrap gap-1">
+    <cdk-cell *cdkCellDef="let e" class="flex-wrap gap-1" tkdTd="w-0 flex-[0_0_10rem]">
       @for (tag of e.tags; track tag) {
       <span hlmBadge variant="outline" class="font-mono">{{ tag }}</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.EmployeeCount" class="w-0 flex-[0_0_7rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.EmployeeCount">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_7rem]">
       <tkd-sort-th [(current)]="_sort" class="overflow-hidden whitespace-nowrap text-ellipsis">
         Anzahl
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_7rem]">
       {{ e.requiredStaffCount }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.EligibleRoles" class="w-0 flex-[0_0_14rem] overflow-hidden flex-wrap text-ellipsis">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.EligibleRoles">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_14rem] overflow-hidden flex-wrap text-ellipsis">
       Rollen
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_14rem] overflow-hidden flex-wrap text-ellipsis">
       {{ e.eligibleRoleIds | roleList:_roles() }}
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Actions" class="w-0 flex-[0_0_3rem]">
-    <hlm-th *brnHeaderDef>
-    </hlm-th>
+  <ng-container [cdkColumnDef]="columns.Actions">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_3rem]">
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
-      <button hlmBtn variant="ghost" size="icon" [brnMenuTriggerFor]="menu">
-        <hlm-icon name="lucideMoreVertical" size="sm" />
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_3rem]">
+      <button hlmBtn variant="ghost" size="icon" [hlmDropdownMenuTrigger]="menu">
+        <ng-icon name="lucideMoreVertical" size="16px" />
       </button>
 
       <hlm-alert-dialog #alertDialog>
-        <hlm-alert-dialog-content *brnAlertDialogContent="let ctx">
+        <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
           <hlm-alert-dialog-header>
             <h3 hlmAlertDialogTitle>Schicht wirklich löschen?</h3>
             <p hlmAlertDialogDescription>
@@ -178,28 +177,31 @@
       </hlm-alert-dialog>
 
       <ng-template #menu>
-        <hlm-menu>
-          <hlm-menu-label>Aktionen</hlm-menu-label>
-          <hlm-menu-separator />
-          <hlm-menu-group>
-            <button hlmMenuItem (click)="editOrCreate(e)">
-              <hlm-icon name="lucidePencil" hlmMenuIcon />
+        <hlm-dropdown-menu>
+          <hlm-dropdown-menu-label>Aktionen</hlm-dropdown-menu-label>
+          <hlm-dropdown-menu-separator />
+          <hlm-dropdown-menu-group>
+            <button hlmDropdownMenuItem (click)="editOrCreate(e)">
+              <ng-icon name="lucidePencil" />
               Bearbeiten
             </button>
 
-            <button hlmMenuItem (click)="duplicate(e)">
-              <hlm-icon name="lucideCopy" hlmMenuIcon />
+            <button hlmDropdownMenuItem (click)="duplicate(e)">
+              <ng-icon name="lucideCopy" />
               Duplizieren
             </button>
 
-            <hlm-menu-separator />
-            <button hlmMenuItem [brnAlertDialogTriggerFor]="alertDialog" class="!text-destructive">
-              <hlm-icon name="lucideTrash2" hlmMenuIcon />
+            <hlm-dropdown-menu-separator />
+            <button hlmDropdownMenuItem [hlmAlertDialogTriggerFor]="alertDialog" class="!text-destructive">
+              <ng-icon name="lucideTrash2" />
               Löschen
             </button>
-          </hlm-menu-group>
-        </hlm-menu>
+          </hlm-dropdown-menu-group>
+        </hlm-dropdown-menu>
       </ng-template>
-    </hlm-td>
-  </brn-column-def>
-</brn-table>
+    </cdk-cell>
+  </ng-container>
+
+  <cdk-header-row tkdHeaderRow *cdkHeaderRowDef="_displayedColumns(); sticky: true" />
+  <cdk-row tkdRow *cdkRowDef="let row; columns: _displayedColumns()" />
+</cdk-table>

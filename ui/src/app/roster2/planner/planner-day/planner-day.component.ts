@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, Injector, IterableDiffers, OnInit, computed, effect, inject, input, signal } from "@angular/core";
 import { LayoutService } from "@tierklinik-dobersberg/angular/layout";
-import { toDateString } from "src/utils";
+import { toDateString } from "../../../../utils";
 import { RosterDateState, RosterPlannerService, ShiftState } from "../planner.service";
 
 @Component({
+  standalone: false,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'tkd-roster-planner-day',
   templateUrl: './planner-day.html',

@@ -1,12 +1,11 @@
+import { hlm } from '@spartan-ng/helm/utils';
 import { JsonPipe } from "@angular/common";
 import { AfterViewInit, ChangeDetectionStrategy, Component, ContentChild, DestroyRef, ElementRef, Renderer2, Signal, computed, inject, input, signal } from "@angular/core";
 import { NgModel, ValidationErrors } from "@angular/forms";
-import { hlm } from '@spartan-ng/ui-core';
-import { HlmInputErrorDirective } from "@tierklinik-dobersberg/angular/input";
 import { ClassArray, ClassValue, clsx } from 'clsx';
 import { BehaviorSubject, Subscription } from 'rxjs';
 
-const defaultErrorStyle = 'flex flex-row justify-start items-start';
+const defaultErrorStyle = 'flex flex-row justify-start items-start text-destructive text-sm font-medium';
 const defaultStyle = 'w-full flex flex-col gap-1';
 const knownErrors = ['durationFormat', 'required', 'min', 'max'];
 
@@ -27,7 +26,6 @@ type StringError = string;
   selector: 'app-error-messages',
   standalone: true,
   imports: [
-    HlmInputErrorDirective,
     JsonPipe,
   ],
   // eslint-disable-next-line @angular-eslint/no-host-metadata-property

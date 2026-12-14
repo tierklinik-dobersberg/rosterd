@@ -1,8 +1,8 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { lucideAlertTriangle, lucideInbox } from '@ng-icons/lucide';
 import { Component, input } from "@angular/core"
-import { HlmAlertModule } from "@tierklinik-dobersberg/angular/alert";
-import { HlmButtonModule } from "@tierklinik-dobersberg/angular/button";
-import { HlmIconModule, provideIcons } from "@tierklinik-dobersberg/angular/icon";
 
 export interface Filter {
   reset(): void;
@@ -16,9 +16,9 @@ export interface Filter {
   templateUrl: './empty-table.component.html',
   providers: provideIcons({lucideAlertTriangle, lucideInbox}),
   imports: [
-    HlmAlertModule,
-    HlmButtonModule,
-    HlmIconModule,
+    HlmAlertImports,
+    HlmButtonImports,
+    NgIcon,
   ],
 })
 export class TkdEmptyTableComponent {

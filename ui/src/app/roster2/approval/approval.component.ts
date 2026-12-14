@@ -1,20 +1,22 @@
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PartialMessage, Timestamp } from '@bufbuild/protobuf';
-import { BrnDialogRef } from '@spartan-ng/ui-dialog-brain';
 import { injectOfftimeService, injectRosterService, injectUserService } from '@tierklinik-dobersberg/angular/connect';
 import { ApproveRosterWorkTimeSplit, OffTimeEntry, Roster, WorkTimeAnalysis } from '@tierklinik-dobersberg/apis/roster/v1';
 import { from, map, of, switchMap } from 'rxjs';
 import { injectUserProfiles } from '@tierklinik-dobersberg/angular/behaviors';
-import { Duration } from 'src/duration';
+import { Duration } from '../../../duration';
 
 @Component({
+  standalone: false,
   selector: 'app-approval',
   templateUrl: './approval.component.html',
   styles: [
     `
+    @reference "../../../styles.css";
     :host {
       @apply block overflow-auto;
     }

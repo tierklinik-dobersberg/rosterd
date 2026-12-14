@@ -1,6 +1,15 @@
+import { profileSelectLabels, selectLabels } from '../../common/select-labels';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
-import { BrnDialogModule } from '@spartan-ng/ui-dialog-brain';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
 import { toast } from 'ngx-sonner';
 
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, model, signal } from '@angular/core';
@@ -8,23 +17,12 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Timestamp } from '@bufbuild/protobuf';
 import { ConnectError } from '@connectrpc/connect';
-import { BrnDialogRef } from '@spartan-ng/ui-dialog-brain';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmBadgeModule } from '@tierklinik-dobersberg/angular/badge';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
-import { HlmCardModule } from '@tierklinik-dobersberg/angular/card';
-import { HlmCheckboxModule } from '@tierklinik-dobersberg/angular/checkbox';
 import { injectOfftimeService } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
-import { HlmLabelModule } from '@tierklinik-dobersberg/angular/label';
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
 import { OffTimeEntry, OffTimeType } from '@tierklinik-dobersberg/apis/roster/v1';
 import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { injectUserProfiles } from '@tierklinik-dobersberg/angular/behaviors';
-import { TkdRoster2Module } from 'src/app/roster2/roster2.module';
+import { TkdRoster2Module } from '../../roster2/roster2.module';
 import { UserAvatarPipe } from '@tierklinik-dobersberg/angular/pipes';
-
 
 @Component({
   selector: 'app-create-offtime',
@@ -34,23 +32,24 @@ import { UserAvatarPipe } from '@tierklinik-dobersberg/angular/pipes';
     TkdRoster2Module,
     RouterModule,
     NzDatePickerModule,
-    HlmCardModule,
-    HlmButtonModule,
-    HlmAvatarModule,
-    HlmInputModule,
-    HlmLabelModule,
-    HlmCheckboxModule,
-    BrnSelectModule,
-    HlmSelectModule,
-    HlmDialogModule,
-    BrnDialogModule,
-    HlmBadgeModule,
-    UserAvatarPipe
+    HlmCardImports,
+    HlmButtonImports,
+    HlmAvatarImports,
+    HlmInputImports,
+    HlmLabelImports,
+    HlmCheckboxImports,
+    HlmSelectImports,
+    HlmDialogImports,
+    HlmBadgeImports,
+    UserAvatarPipe,
   ],
   templateUrl: './create-offtime.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CreateOfftimeComponent implements OnInit {
+  protected readonly _profileLabels = profileSelectLabels(() => this._profiles());
+  protected readonly _typeLabels = selectLabels<OffTimeType>(type => type === OffTimeType.VACATION ? 'Urlaub' : (type === OffTimeType.TIME_OFF ? 'Zeitausgleich' : 'Automatisch'));
+
   private readonly offTimeService = injectOfftimeService();
   private readonly data: { entry: OffTimeEntry } = inject(DIALOG_DATA, { optional: true });
   private readonly dialogRef = inject(BrnDialogRef);

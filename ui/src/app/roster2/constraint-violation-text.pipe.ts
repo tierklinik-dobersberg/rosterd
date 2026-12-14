@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from "@angular/core";
 import { ConstraintViolationList } from "@tierklinik-dobersberg/apis/roster/v1";
 
 @Pipe({
+  standalone: false,
   name: 'constraintViolation',
   pure: true
 })
@@ -41,6 +42,7 @@ export class TkdConstraintViolationPipe implements PipeTransform {
 }
 
 @Pipe({
+  standalone: false,
   name: 'isHardViolation',
   pure: true
 })

@@ -11,7 +11,7 @@ import { toast } from 'ngx-sonner';
 import { SaveManager } from "./save-manager";
 import { Router } from "@angular/router";
 import { injectCurrentProfile, injectUserProfiles } from "@tierklinik-dobersberg/angular/behaviors";
-import { injectCurrentUserIsAdmin } from "src/app/common/profile.service";
+import { injectCurrentUserIsAdmin } from "../../common/profile.service";
 
 export interface ShiftState {
   // A unique ID to identify the shift.
@@ -517,6 +517,11 @@ export class RosterPlannerService {
 
     const set = new Set(assignedUsers);
 
+    // null means toggle the current assignment
+    if (assign === null) {
+      assign = !set.has(userId);
+    }
+
     if (assign) {
       set.add(userId)
     } else {
@@ -835,7 +840,7 @@ export class RosterPlannerService {
 
     const toastId = toast.loading('Dienstplan wird exportiert', {
       description: 'Bitte habe etwas Gedult, dein Export wird vorbereitet',
-      dismissable: false,
+      dismissible: false,
       duration: 20000,
       action: {
         label: 'Abbrechen',
@@ -860,7 +865,7 @@ export class RosterPlannerService {
         signal: abort.signal
       })
       .then(response => {
-        return FileSaver.saveAs(new Blob([response.payload], {
+        return FileSaver.saveAs(new Blob([response.payload as Uint8Array<ArrayBuffer>], {
           type: response.contentType,
         }), response.fileName)
       })
@@ -869,7 +874,7 @@ export class RosterPlannerService {
         toast.success('Dienstplan erfolgreich exportiert', {
           description: 'Der Download des Exports sollte automatisch erfolgen',
           id: toastId,
-          dismissable: true,
+          dismissible: true,
           duration: 4000,
           action: {
             label: 'OKAY',
@@ -888,7 +893,7 @@ export class RosterPlannerService {
         toast.error('Export Fehlgeschlagen', {
           description: connectErr.message,
           id: toastId,
-          dismissable: true,
+          dismissible: true,
           duration: 4000,
           action: {
             label: 'OKAY',
@@ -959,7 +964,7 @@ export class RosterPlannerService {
         case Code.FailedPrecondition:
           toast.error('Dieser Dienstplan wurde in der Zwischenzeit bearbeitet', {
             description: 'Bitte kontaktiere einen Administrator!',
-            dismissable: false,
+            dismissible: false,
             duration: 100000,
             important: true,
           })

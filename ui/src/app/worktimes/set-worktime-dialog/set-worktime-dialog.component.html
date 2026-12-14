@@ -3,13 +3,13 @@
     <h3 hlmDialogTitle>Arbeitszeit ändern</h3>
     <p hlmDialogDescription>Hier kannst du die reguläre Arbeitszeit eines Mitarbeiters ändern.</p>
 
-    <brn-separator hlm />
+    <hlm-separator />
   </hlm-dialog-header>
 
   <div class="flex flex-col gap-4">
     <div class="flex flex-row items-center justify-start gap-4">
       @if (profile; as user) {
-      <hlm-avatar variant="large">
+      <hlm-avatar size="lg">
         <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
         <span hlmAvatarFallback>{{ user | userLetter }}</span>
       </hlm-avatar>
@@ -23,7 +23,7 @@
       }
     </div>
 
-    <brn-separator hlm />
+    <hlm-separator />
 
     <app-error-messages>
       <label hlmLabel for="workTimePerWeek">
@@ -71,7 +71,7 @@
       </label>
     </app-error-messages>
 
-    <brn-separator hlm />
+    <hlm-separator />
   </div>
 
   <hlm-dialog-footer class="flex flex-row justify-end gap-2 pt-4">

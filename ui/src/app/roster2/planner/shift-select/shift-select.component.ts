@@ -1,25 +1,23 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostListener, Signal, ViewChild, computed, inject, input } from "@angular/core";
-import { BrnSelectService } from '@spartan-ng/ui-select-brain';
+import { HlmSheet } from '@spartan-ng/helm/sheet';
+import { ChangeDetectionStrategy, Component, HostListener, ViewChild, computed, inject, input } from "@angular/core";
 import { LayoutService } from "@tierklinik-dobersberg/angular/layout";
-import { HlmSheetComponent } from "@tierklinik-dobersberg/angular/sheet";
-import { toDateString } from "src/utils";
+import { toDateString } from "../../../../utils";
 import { RosterPlannerService, ShiftState } from "../planner.service";
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
+  standalone: false,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'tkd-shift-select',
   templateUrl: './shift-select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TkdShiftSelectComponent {
-  private readonly _selectService = inject(BrnSelectService, { optional: true })
   private readonly _planningService = inject(RosterPlannerService);
-  private readonly _element = inject(ElementRef);
   private readonly _layout = inject(LayoutService);
 
-  @ViewChild(HlmSheetComponent)
-  protected _sheet!: HlmSheetComponent;
+  @ViewChild(HlmSheet)
+  protected _sheet!: HlmSheet;
 
   protected drop(dropEvent: CdkDragDrop<string>) {
     const shift = this.shift();
@@ -35,18 +33,16 @@ export class TkdShiftSelectComponent {
     const user = this._planningService.selectedUser();
 
     if (user) {
+      // a user is selected in the planner: toggle the assignment directly
+      // and prevent the surrounding select (if any) from opening.
       event.preventDefault();
       event.stopImmediatePropagation();
       event.stopPropagation();
 
-      if (this._selectService) {
-        this._updateValueInSelect(user);
-      } else {
-        this._planningService.toggleUserAssignment(user, toDateString(this.shift().from), this.shift().uniqueId);
-      }
+      this._planningService.toggleUserAssignment(user, toDateString(this.shift().from), this.shift().uniqueId);
     } else {
       if (!this._layout.lg() && !this._planningService.sessionState().readonly) {
-        this._sheet.setSide = 'bottom'
+        this._sheet.sideState.set('bottom');
         this._sheet.open();
       }
     }
@@ -58,8 +54,7 @@ export class TkdShiftSelectComponent {
 
   public readonly shift = input.required<ShiftState>();
 
-  protected readonly value: Signal<string[]>;
-
+  protected readonly value = computed(() => this.shift().assignedUsers);
 
   protected readonly _color = computed(() => this.shift().color)
   protected readonly _displayName = computed(() => this.shift().displayName)
@@ -76,84 +71,4 @@ export class TkdShiftSelectComponent {
 
     return shift.violations[user]?.violations || [];
   })
-
-  constructor() {
-    if (this._selectService) {
-      const observer = new ResizeObserver(() => {
-        this._selectService!.setTriggerWidth(this._element.nativeElement.offsetWidth)
-      })
-
-      observer.observe(this._element.nativeElement);
-
-      inject(DestroyRef)
-        .onDestroy(() => observer.disconnect());
-
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      this.value = computed(() => this._selectService!.value() as any as string[])
-    } else {
-      this.value = computed(() => this.shift().assignedUsers);
-    }
-  }
-
-  private _updateValueInSelect(user: string) {
-    if (!this._selectService) {
-      return
-    }
-
-    const isAlreadyAssigned = this._selectService
-      .state()
-      .selectedOptions
-      .find(opt => opt?.value === user);
-
-    const opt = this._selectService.possibleOptions()
-      .find(opt => opt?.value === user);
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let newOptions: any[];
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let newValue: any[];
-
-    if (isAlreadyAssigned) {
-      newOptions = this._selectService
-        .state()
-        .selectedOptions
-        .filter(o => o !== opt)
-
-      newValue = (this._selectService
-        .state()
-        .value as string[])
-        .filter(o => o !== user);
-
-      this._planningService.pushToUndoStack({
-        type: 'unassign',
-        dateKey: toDateString(this.shift().from),
-        shiftId: this.shift().uniqueId,
-        userId: user,
-      })
-    } else {
-      newOptions = [
-        ...this._selectService.state().selectedOptions,
-        opt,
-      ]
-      newValue = [
-        ...(this._selectService.state().value as string[]),
-        user,
-      ]
-
-      this._planningService.pushToUndoStack({
-        type: 'assign',
-        dateKey: toDateString(this.shift().from),
-        shiftId: this.shift().uniqueId,
-        userId: user,
-      })
-    }
-
-    this._selectService
-      .state
-      .update((state) => ({
-        ...state,
-        selectedOptions: newOptions,
-        value: newValue
-      }))
-  }
 }

@@ -1,3 +1,20 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
+import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmDialogImports, HlmDialogService } from '@spartan-ng/helm/dialog';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
+import { HlmSheetImports } from '@spartan-ng/helm/sheet';
+import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
+import { TkdTableImports } from '../common/table/table';
+import { HlmTooltipImports } from '@spartan-ng/helm/tooltip';
 import { CdkRow, CdkRowDef } from '@angular/cdk/table';
 import { CommonModule, NgClass } from '@angular/common';
 import {
@@ -15,35 +32,15 @@ import { RouterModule } from '@angular/router';
 import { Timestamp } from '@bufbuild/protobuf';
 import { NgIconsModule } from '@ng-icons/core';
 import { lucideAlertTriangle, lucideCheckCircle, lucideFilter, lucideListPlus, lucideMoreVertical, lucidePencil, lucideSend, lucideTrash2, lucideXCircle } from '@ng-icons/lucide';
-import { BrnAlertDialogModule } from '@spartan-ng/ui-alertdialog-brain';
-import { BrnDialogModule } from '@spartan-ng/ui-dialog-brain';
-import { BrnMenuTriggerDirective } from '@spartan-ng/ui-menu-brain';
-import { BrnRadioGroupModule } from '@spartan-ng/ui-radiogroup-brain';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
-import { BrnSheetModule } from '@spartan-ng/ui-sheet-brain';
-import { BrnTableModule } from '@spartan-ng/ui-table-brain';
-import { BrnTooltipModule } from '@spartan-ng/ui-tooltip-brain';
-import { HlmAlertDialogModule } from '@tierklinik-dobersberg/angular/alertdialog';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
 import {
   injectOfftimeService
 } from '@tierklinik-dobersberg/angular/connect';
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
-import { HlmLabelModule } from '@tierklinik-dobersberg/angular/label';
 import { LayoutService } from '@tierklinik-dobersberg/angular/layout';
-import { HlmMenuModule } from '@tierklinik-dobersberg/angular/menu';
 import {
   DisplayNamePipe,
   UserColorPipe,
   UserContrastColorPipe
 } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmRadioGroupModule } from '@tierklinik-dobersberg/angular/radiogroup';
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
-import { HlmSeparatorModule } from '@tierklinik-dobersberg/angular/separator';
-import { HlmSheetModule } from '@tierklinik-dobersberg/angular/sheet';
-import { HlmTableModule } from '@tierklinik-dobersberg/angular/table';
 import { coerceDate } from '@tierklinik-dobersberg/angular/utils/date';
 import {
   ApprovalRequestType,
@@ -53,11 +50,6 @@ import {
 import { toast } from 'ngx-sonner';
 
 import { ConnectError } from '@connectrpc/connect';
-import { HlmAlertModule } from '@tierklinik-dobersberg/angular/alert';
-import { HlmBadgeModule } from '@tierklinik-dobersberg/angular/badge';
-import { HlmDialogModule, HlmDialogService } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmSpinnerModule } from '@tierklinik-dobersberg/angular/spinner';
-import { HlmTooltipModule } from '@tierklinik-dobersberg/angular/tooltip';
 import { UserAvatarPipe, UserLetterPipe } from '@tierklinik-dobersberg/angular/pipes';
 import { TkdContainerSizeClassDirective, injectContainerSize } from '@tierklinik-dobersberg/angular/container';
 import { TkdEmptyTableComponent } from '../common/empty-table';
@@ -141,54 +133,37 @@ const sortFunctions: { [key in Columns]?: OffTimeSortFunc } = {
   selector: 'app-offtime',
   standalone: true,
   imports: [
-    HlmAlertModule,
+    HlmAlertImports,
     CommonModule,
     TkdRoster2Module,
-
     FormsModule,
     RouterModule,
-
     NgIconsModule,
-
     NgClass,
-
-    HlmButtonModule,
-    HlmTableModule,
-    BrnTableModule,
-    BrnSelectModule,
-    HlmSelectModule,
-    HlmInputModule,
-    HlmIconModule,
-    HlmSheetModule,
-    HlmAvatarModule,
-    HlmRadioGroupModule,
-    HlmSeparatorModule,
-    BrnTableModule,
-    HlmTableModule,
-    HlmAlertDialogModule,
-    BrnAlertDialogModule,
-    HlmMenuModule,
-    BrnMenuTriggerDirective,
-    HlmBadgeModule,
-    HlmSpinnerModule,
-    HlmTooltipModule,
-    BrnTooltipModule,
-    BrnDialogModule,
-    HlmDialogModule,
-
+    HlmButtonImports,
+    TkdTableImports,
+    HlmSelectImports,
+    HlmInputImports,
+    NgIcon,
+    HlmSheetImports,
+    HlmAvatarImports,
+    HlmRadioGroupImports,
+    HlmSeparatorImports,
+    HlmAlertDialogImports,
+    HlmDropdownMenuImports,
+    HlmBadgeImports,
+    HlmSpinnerImports,
+    HlmTooltipImports,
+    HlmDialogImports,
     UserLetterPipe,
-    BrnSheetModule,
-    BrnRadioGroupModule,
-    HlmLabelModule,
+    HlmLabelImports,
     UserColorPipe,
     UserContrastColorPipe,
     TkdTableSortColumnComponent,
     TkdContainerSizeClassDirective,
     TkdEmptyTableComponent,
     UserAvatarPipe,
-
     OffTimeFilterComponent,
-
     CdkRow,
     CdkRowDef,
   ],
@@ -196,6 +171,7 @@ const sortFunctions: { [key in Columns]?: OffTimeSortFunc } = {
   templateUrl: './offtime.component.html',
   styles: [
     `
+    @reference "../../styles.css";
       :host {
         @apply flex flex-col overflow-hidden flex-grow;
       }
@@ -392,7 +368,6 @@ export class OfftimeComponent {
 
   openOfftimeDialog(entry?: OffTimeEntry) {
     const ref = this.dialog.open(CreateOfftimeComponent, {
-      closeOnBackdropClick: false,
       closeOnOutsidePointerEvents: false,
       context: {
         entry,

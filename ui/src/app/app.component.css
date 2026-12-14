@@ -1,3 +1,5 @@
+@reference "../styles.css";
+
 :host {
   @apply flex flex-row w-full h-screen overflow-hidden print:overflow-auto print:h-auto;
 }
@@ -15,7 +17,7 @@ nav button.nav__active {
   @apply border-primary bg-secondary text-secondary-foreground;
 }
 
-nav button hlm-icon {
+nav button ng-icon {
   @apply text-primary w-4 h-4 mr-3;
   --ng-icon__stroke-width: 1.5;
 }

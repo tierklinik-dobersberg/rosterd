@@ -1,20 +1,17 @@
+import { profileSelectLabels } from '../../common/select-labels';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
+import { HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { ChangeDetectionStrategy, Component, ElementRef, Input, ViewChild, computed, inject, input, output, signal } from "@angular/core";
 import { FormsModule } from '@angular/forms';
 import { lucideFilter } from '@ng-icons/lucide';
-import { BrnRadioGroupModule } from '@spartan-ng/ui-radiogroup-brain';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
-import { BrnSeparatorModule } from '@spartan-ng/ui-separator-brain';
-import { BrnSheetModule } from '@spartan-ng/ui-sheet-brain';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmButtonModule } from "@tierklinik-dobersberg/angular/button";
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
 import { LayoutService } from "@tierklinik-dobersberg/angular/layout";
 import { DisplayNamePipe, ToUserPipe } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmRadioGroupModule } from '@tierklinik-dobersberg/angular/radiogroup';
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
-import { HlmSeparatorModule } from "@tierklinik-dobersberg/angular/separator";
-import { HlmSheetModule } from "@tierklinik-dobersberg/angular/sheet";
 import { Profile } from "@tierklinik-dobersberg/apis/idm/v1";
 import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { injectComputedFilterSheetSide } from "@tierklinik-dobersberg/angular/behaviors";
@@ -39,22 +36,17 @@ export const emptyFilter: OffTimeFilter = {
   standalone: true,
   exportAs: "appOffTimeFilter",
   imports: [
-    HlmSheetModule,
-    HlmButtonModule,
-    HlmSeparatorModule,
-    BrnSeparatorModule,
-    BrnRadioGroupModule,
-    HlmRadioGroupModule,
-    BrnSelectModule,
-    HlmSelectModule,
+    HlmSheetImports,
+    HlmButtonImports,
+    HlmSeparatorImports,
+    HlmRadioGroupImports,
+    HlmSelectImports,
     FormsModule,
-    HlmAvatarModule,
-    HlmIconModule,
-    BrnSheetModule,
+    HlmAvatarImports,
+    NgIcon,
     NzDatePickerModule,
-    HlmInputModule,
+    HlmInputImports,
     UserAvatarPipe,
-
     DisplayNamePipe,
     ToUserPipe,
   ],
@@ -65,6 +57,8 @@ export const emptyFilter: OffTimeFilter = {
   templateUrl: './offtime-filter.component.html',
 })
 export class OffTimeFilterComponent {
+  protected readonly _profileLabels = profileSelectLabels(() => this.profiles());
+
   protected readonly _profileFilter = signal<string[]>([]);
   protected readonly _stateFilter = signal<OffTimeState>('all');
   protected readonly _timeRangeFilter = signal<[Date, Date] | null>(null);

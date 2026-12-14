@@ -15,25 +15,27 @@
       </label>
 
       @if (_profiles(); as profiles) {
-      <brn-select [(ngModel)]="_requestor" [ariaReadOnly]="_isEdit()" required class="mt-1" name="requestor">
+      <hlm-select [itemToString]="_profileLabels" [(ngModel)]="_requestor" [ariaReadOnly]="_isEdit()" required class="mt-1" name="requestor">
         <hlm-select-trigger class="w-full">
           <hlm-select-value />
         </hlm-select-trigger>
 
-        <hlm-select-content class="max-h-[30rem]">
+        <hlm-select-content *hlmSelectPortal class="max-h-[30rem]">
+          <hlm-select-group>
           @for (user of profiles; track user.user!.id) {
-          <hlm-option [value]="user.user!.id">
+          <hlm-select-item [value]="user.user!.id">
             <hlm-avatar
               class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-4"
-              variant="small">
+              size="sm">
               <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
             </hlm-avatar>
 
             {{ user | displayName }}
-          </hlm-option>
+          </hlm-select-item>
           }
-        </hlm-select-content>
-      </brn-select>
+        </hlm-select-group>
+      </hlm-select-content>
+      </hlm-select>
       }
     </div>
 
@@ -68,17 +70,19 @@
         Art
       </label>
 
-      <brn-select [(ngModel)]="_type" name="type" hlm class="mt-1">
+      <hlm-select [itemToString]="_typeLabels" [(ngModel)]="_type" name="type" class="mt-1">
         <hlm-select-trigger class="w-full">
           <hlm-select-value />
         </hlm-select-trigger>
 
-        <hlm-select-content>
-          <hlm-option [value]="Types.UNSPECIFIED">Automatisch</hlm-option>
-          <hlm-option [value]="Types.VACATION">Urlaub</hlm-option>
-          <hlm-option [value]="Types.TIME_OFF">Zeitausgleich</hlm-option>
-        </hlm-select-content>
-      </brn-select>
+        <hlm-select-content *hlmSelectPortal>
+          <hlm-select-group>
+          <hlm-select-item [value]="Types.UNSPECIFIED">Automatisch</hlm-select-item>
+          <hlm-select-item [value]="Types.VACATION">Urlaub</hlm-select-item>
+          <hlm-select-item [value]="Types.TIME_OFF">Zeitausgleich</hlm-select-item>
+        </hlm-select-group>
+      </hlm-select-content>
+      </hlm-select>
     </div>
 
     <hlm-dialog-footer class="gap-2">

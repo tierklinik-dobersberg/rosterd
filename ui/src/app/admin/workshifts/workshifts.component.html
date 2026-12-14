@@ -4,7 +4,7 @@
     <h3 hlmDialogTitle>Arbeitschicht bearbeiten</h3>
     <p hlmDialogDescription>Hier kannst du eine Arbeitsschicht bearbeiten oder erstellen.</p>
 
-    <brn-separator hlm />
+    <hlm-separator />
   </hlm-dialog-header>
 
   <div class="flex flex-col gap-4 overflow-y-auto max-h-[70vh] p-4 w-full">
@@ -75,54 +75,60 @@
     <app-error-messages>
       <label hlmLabel for="type">Typ</label>
 
-      <brn-select name="type" class="inline-block col-span-2" placeholder="Bitte auswählen" required
+      <hlm-select [itemToString]="_holidayLabels" name="type" class="inline-block col-span-2" required
         [(ngModel)]="_onHoliday">
         <hlm-select-trigger class="w-full">
-          <hlm-select-value />
+          <hlm-select-value placeholder="Bitte auswählen" />
         </hlm-select-trigger>
 
-        <hlm-select-content class="w-56 max-h-[30rem]">
-          <hlm-option [value]="true"> Urlaub </hlm-option>
-          <hlm-option [value]="false"> Regulär </hlm-option>
-        </hlm-select-content>
-      </brn-select>
+        <hlm-select-content *hlmSelectPortal class="w-56 max-h-[30rem]">
+          <hlm-select-group>
+          <hlm-select-item [value]="true"> Urlaub </hlm-select-item>
+          <hlm-select-item [value]="false"> Regulär </hlm-select-item>
+        </hlm-select-group>
+      </hlm-select-content>
+      </hlm-select>
     </app-error-messages>
 
     <app-error-messages>
       <label hlmLabel for="roles">Rollen</label>
 
-      <brn-select name="roles" [multiple]="true" placeholder="Bitte auswählen" [(ngModel)]="_eligibleRoles">
+      <hlm-select-multiple [itemToString]="_roleLabels" name="roles" [(ngModel)]="_eligibleRoles">
         <hlm-select-trigger class="w-full">
-          <hlm-select-value />
+          <hlm-select-value placeholder="Bitte auswählen" />
         </hlm-select-trigger>
 
-        <hlm-select-content class="max-h-[30rem]">
+        <hlm-select-content *hlmSelectPortal class="max-h-[30rem]">
+          <hlm-select-group>
           @for (role of _roles(); track role.id) {
-          <hlm-option [value]="role.id"> {{ role.name }} </hlm-option>
+          <hlm-select-item [value]="role.id"> {{ role.name }} </hlm-select-item>
           }
-        </hlm-select-content>
-      </brn-select>
+        </hlm-select-group>
+      </hlm-select-content>
+      </hlm-select-multiple>
     </app-error-messages>
 
     <app-error-messages>
       <label hlmLabel for="days">Wochentage</label>
 
-      <brn-select name="days" [multiple]="true" class="inline-block col-span-2" placeholder="Bitte auswählen"
+      <hlm-select-multiple [itemToString]="_dayLabels" name="days" class="inline-block col-span-2"
         [(ngModel)]="_days">
         <hlm-select-trigger class="w-full">
-          <hlm-select-value />
+          <hlm-select-value placeholder="Bitte auswählen" />
         </hlm-select-trigger>
 
-        <hlm-select-content class="max-h-[30rem]">
-          <hlm-option [value]="1">Montag</hlm-option>
-          <hlm-option [value]="2">Dienstag</hlm-option>
-          <hlm-option [value]="3">Mittwoch</hlm-option>
-          <hlm-option [value]="4">Donnerstag</hlm-option>
-          <hlm-option [value]="5">Freitag</hlm-option>
-          <hlm-option [value]="6">Samstag</hlm-option>
-          <hlm-option [value]="0">Sonntag</hlm-option>
-        </hlm-select-content>
-      </brn-select>
+        <hlm-select-content *hlmSelectPortal class="max-h-[30rem]">
+          <hlm-select-group>
+          <hlm-select-item [value]="1">Montag</hlm-select-item>
+          <hlm-select-item [value]="2">Dienstag</hlm-select-item>
+          <hlm-select-item [value]="3">Mittwoch</hlm-select-item>
+          <hlm-select-item [value]="4">Donnerstag</hlm-select-item>
+          <hlm-select-item [value]="5">Freitag</hlm-select-item>
+          <hlm-select-item [value]="6">Samstag</hlm-select-item>
+          <hlm-select-item [value]="0">Sonntag</hlm-select-item>
+        </hlm-select-group>
+      </hlm-select-content>
+      </hlm-select-multiple>
     </app-error-messages>
 
     <label hlmLabel for="tags">Tags</label>
@@ -130,7 +136,7 @@
       @for (item of _tags(); track item) {
         <span hlmBadge variant="outline" size="default" class="flex flex-row items-center justify-center gap-2 whitespace-nowrap pr-1 hover:bg-gray-100">
           {{ item }}
-          <hlm-icon size="sm" name="lucideXCircle" class="cursor-pointer hover:bg-black hover:text-white transition-colors duration-150 rounded-full" (click)="removeTag(item)" />
+          <ng-icon size="16px" name="lucideXCircle" class="cursor-pointer hover:bg-black hover:text-white transition-colors duration-150 rounded-full" (click)="removeTag(item)" />
         </span>
       }
 
@@ -145,7 +151,7 @@
     }
   </div>
 
-  <brn-separator hlm />
+  <hlm-separator />
 
   <hlm-dialog-footer class="mt-4">
     <button hlmBtn variant="secondary" type="button" (click)="abort()">Abbrechen</button>

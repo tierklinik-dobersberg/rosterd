@@ -10,6 +10,8 @@ export const environment: Config = {
   officeHourService: "",
   orthancBridge: "",
   taskService: "",
+  longRunning: "",
+  treatmentService: "",
 }
 
 import { ConnectConfig } from '@tierklinik-dobersberg/angular/connect';

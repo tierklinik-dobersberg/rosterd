@@ -1,31 +1,27 @@
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmDialogImports, HlmDialogService } from '@spartan-ng/helm/dialog';
+import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
+import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
+import { TkdTableImports } from '../common/table/table';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, TrackByFunction, computed, inject, model, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Timestamp } from '@bufbuild/protobuf';
 import { ConnectError } from '@connectrpc/connect';
 import { lucideMoreVertical, lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
-import { BrnAlertDialogModule } from '@spartan-ng/ui-alertdialog-brain';
-import { BrnMenuTriggerDirective } from '@spartan-ng/ui-menu-brain';
-import { BrnTableModule } from '@spartan-ng/ui-table-brain';
-import { HlmAlertDialogModule } from '@tierklinik-dobersberg/angular/alertdialog';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmBadgeModule } from '@tierklinik-dobersberg/angular/badge';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
 import { injectWorktimeSerivce } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule, HlmDialogService } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmMenuModule } from '@tierklinik-dobersberg/angular/menu';
 import { DisplayNamePipe, ToDatePipe } from '@tierklinik-dobersberg/angular/pipes';
-import { HlmSpinnerModule } from '@tierklinik-dobersberg/angular/spinner';
-import { HlmTableModule } from '@tierklinik-dobersberg/angular/table';
 import { AnalyzeVacation, UserVacationSum, UserWorkTime, WorkTime } from '@tierklinik-dobersberg/apis/roster/v1';
 import { Profile } from '@tierklinik-dobersberg/apis/idm/v1';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
-import { NzMessageModule } from 'ng-zorro-antd/message';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzTimelineModule } from 'ng-zorro-antd/timeline';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { toast } from 'ngx-sonner';
 import { filter } from 'rxjs';
 import { sortProtoDuration, sortUserProfile } from '@tierklinik-dobersberg/angular/behaviors';
@@ -92,27 +88,22 @@ const sortFns: { [key in Columns]?: SortFunc } = {
     TkdRoster2Module,
     NzAvatarModule,
     NzModalModule,
-    NzMessageModule,
     NzCheckboxModule,
     NzTimelineModule,
-    NzToolTipModule,
-    HlmIconModule,
-    HlmDialogModule,
-    HlmAvatarModule,
-    HlmIconModule,
-    BrnTableModule,
-    HlmTableModule,
-    HlmMenuModule,
-    BrnMenuTriggerDirective,
-    HlmAlertDialogModule,
-    BrnAlertDialogModule,
+    NzTooltipModule,
+    NgIcon,
+    HlmDialogImports,
+    HlmAvatarImports,
+    TkdTableImports,
+    HlmDropdownMenuImports,
+    HlmAlertDialogImports,
     TkdTableSortColumnComponent,
-    HlmButtonModule,
-    HlmSpinnerModule,
+    HlmButtonImports,
+    HlmSpinnerImports,
     UserLetterPipe,
     DisplayNamePipe,
     ToDatePipe,
-    HlmBadgeModule,
+    HlmBadgeImports,
     UserAvatarPipe,
   ],
   templateUrl: './worktimes.component.html',
@@ -125,6 +116,7 @@ const sortFns: { [key in Columns]?: SortFunc } = {
   ],
   styles: [
     `
+    @reference "../../styles.css";
     :host {
       @apply flex flex-col overflow-hidden flex-grow;
     }
@@ -244,7 +236,6 @@ export class WorktimesComponent implements OnInit {
 
     return result;
   })
-
 
   trackModel: TrackByFunction<Model> = (_, p) => p.profile.user!.id
 

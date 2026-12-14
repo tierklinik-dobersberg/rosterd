@@ -5,6 +5,7 @@ import { Subscription } from "rxjs/internal/Subscription";
 import { debounceTime } from "rxjs/operators";
 
 @Directive({
+  standalone: false,
     selector: '[tkdDebounceEvent]',
     exportAs: 'tkdDebounceEvent',
 })

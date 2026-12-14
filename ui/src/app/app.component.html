@@ -50,7 +50,7 @@ Next to the sidebar there's the main content container including the header
     <div class="flex flex-row justify-between items-center flex-grow-0 gap-4">
       @if (!layout.lg() || _isRosterView()) {
       <button hlmBtn variant="ghost" size="icon">
-        <hlm-icon name="lucideMenu" size="sm" (click)="drawerVisible = !drawerVisible"></hlm-icon>
+        <ng-icon name="lucideMenu" size="16px" (click)="drawerVisible = !drawerVisible"></ng-icon>
       </button>
       }
 
@@ -59,7 +59,7 @@ Next to the sidebar there's the main content container including the header
         <a [attr.href]="accountServer" target="_blank">
           <hlm-avatar
             class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-2"
-            variant="medium">
+            size="default">
             <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
             <span hlmAvatarFallback>{{ user | userLetter }}</span>
           </hlm-avatar>
@@ -93,7 +93,7 @@ Next to the sidebar there's the main content container including the header
       <a [attr.href]="accountServer" target="_blank">
           <hlm-avatar
             class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-2"
-            variant="medium">
+            size="default">
             <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
             <span hlmAvatarFallback>{{ user | userLetter }}</span>
           </hlm-avatar>
@@ -108,7 +108,7 @@ Next to the sidebar there's the main content container including the header
     </span>
     }
 
-    <hlm-icon name="heroXMarkMini" size="1rem" strokeWidth="1px" (click)="drawerVisible = false"></hlm-icon>
+    <ng-icon name="heroXMarkMini" size="1rem" strokeWidth="1px" (click)="drawerVisible = false"></ng-icon>
   </div>
 </ng-template>
 
@@ -120,7 +120,7 @@ Next to the sidebar there's the main content container including the header
       <ng-container *ngTemplateOutlet="navigationTemplate; context: {$implicit: true}"></ng-container>
 
       <a [attr.href]="accountServer" role="navigation" target="_blank">
-        <hlm-icon name="heroUser"></hlm-icon>
+        <ng-icon name="heroUser"></ng-icon>
         Profil anzeigen
       </a>
     </nav>
@@ -131,23 +131,23 @@ Next to the sidebar there's the main content container including the header
 <ng-template #navigationTemplate let-drawer>
   @if (_isAdmin()) {
   <button hlmBtn variant="link" role="navigation" routerLink="/roster" [routerLinkActive]="'nav__active'">
-    <hlm-icon name="lucideCalendar" size="none" />
+    <ng-icon name="lucideCalendar" size="16px" />
     Dienstpläne
   </button>
   <button hlmBtn variant="link" role="navigation" routerLink="/offtimes" [routerLinkActive]="'nav__active'">
-    <hlm-icon name="lucidePlane" size="none" />
+    <ng-icon name="lucidePlane" size="16px" />
     Urlaubsanträge
   </button>
   <button hlmBtn variant="link" role="navigation" routerLink="/costs" [routerLinkActive]="'nav__active'">
-    <hlm-icon name="lucideUserX" size="none" />
+    <ng-icon name="lucideUserX" size="16px" />
     Abwesenheiten
   </button>
   <button hlmBtn variant="link" role="navigation" routerLink="/worktimes" [routerLinkActive]="'nav__active'">
-    <hlm-icon name="lucideCalendarClock" size="none" />
+    <ng-icon name="lucideCalendarClock" size="16px" />
     Arbeitszeiten
   </button>
   <button hlmBtn variant="link" role="navigation" routerLink="/admin/" [routerLinkActive]="'nav__active'">
-    <hlm-icon name="lucideCog" size="none" />
+    <ng-icon name="lucideCog" size="16px" />
     Administration
   </button>
   }

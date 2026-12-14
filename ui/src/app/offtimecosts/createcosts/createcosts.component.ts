@@ -1,27 +1,27 @@
+import { profileSelectLabels, selectLabels } from '../../common/select-labels';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { BrnDialogRef } from '@spartan-ng/brain/dialog';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { lucideAlertTriangle } from '@ng-icons/lucide';
-import { BrnDialogModule, BrnDialogRef } from '@spartan-ng/ui-dialog-brain';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
 
 import { ChangeDetectionStrategy, Component, inject, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Timestamp } from '@bufbuild/protobuf';
-import { HlmAlertModule } from '@tierklinik-dobersberg/angular/alert';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmButtonModule } from '@tierklinik-dobersberg/angular/button';
 import { injectOfftimeService, injectUserService } from '@tierklinik-dobersberg/angular/connect';
-import { HlmDialogModule } from '@tierklinik-dobersberg/angular/dialog';
-import { HlmIconModule, provideIcons } from '@tierklinik-dobersberg/angular/icon';
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
-import { HlmLabelModule } from '@tierklinik-dobersberg/angular/label';
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
 import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { injectUserProfiles } from '@tierklinik-dobersberg/angular/behaviors';
-import { TkdRoster2Module } from 'src/app/roster2/roster2.module';
-import { Duration } from 'src/duration';
+import { TkdRoster2Module } from '../../roster2/roster2.module';
+import { Duration } from '../../../duration';
 import { UserAvatarPipe } from '@tierklinik-dobersberg/angular/pipes';
 import { DurationValidatorDirective } from '@tierklinik-dobersberg/angular/validators';
-import { TkdErrorMessagesComponent } from 'src/app/common/error-messages';
+import { TkdErrorMessagesComponent } from '../../common/error-messages';
 
 export type VacationType = 'vacation' | 'timeoff' | '';
 
@@ -33,16 +33,14 @@ export type VacationType = 'vacation' | 'timeoff' | '';
     TkdRoster2Module,
     RouterModule,
     NzDatePickerModule,
-    HlmDialogModule,
-    BrnDialogModule,
-    HlmAvatarModule,
-    HlmButtonModule,
-    HlmInputModule,
-    HlmLabelModule,
-    HlmSelectModule,
-    HlmAlertModule,
-    HlmIconModule,
-    BrnSelectModule,
+    HlmDialogImports,
+    HlmAvatarImports,
+    HlmButtonImports,
+    HlmInputImports,
+    HlmLabelImports,
+    HlmSelectImports,
+    HlmAlertImports,
+    NgIcon,
     UserAvatarPipe,
     DurationValidatorDirective,
     TkdErrorMessagesComponent,
@@ -52,6 +50,7 @@ export type VacationType = 'vacation' | 'timeoff' | '';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
+    @reference "../../../styles.css";
     :host {
       @apply block w-[440px];
     }
@@ -59,6 +58,9 @@ export type VacationType = 'vacation' | 'timeoff' | '';
   ]
 })
 export class CreatecostsComponent {
+  protected readonly _profileLabels = profileSelectLabels(() => this._profiles());
+  protected readonly _typeLabels = selectLabels<string>(type => type === 'vacation' ? 'Urlaub' : (type === 'timeOff' ? 'Zeitausgleich' : type));
+
   private readonly offTimeService = injectOfftimeService();
   private readonly usersService = injectUserService();
 

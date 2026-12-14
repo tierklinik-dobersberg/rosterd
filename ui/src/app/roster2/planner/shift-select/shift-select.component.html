@@ -36,10 +36,10 @@
 
   <!-- User Constraints -->
   @if (_selectedUserConstraints().length > 0; as list) {
-  <brn-hover-card class="justify-self-end print:hidden">
-    <hlm-icon name="lucideAlertTriangle" brnHoverCardTrigger size="sm" class="text-destructive mr-1.5" />
+  <hlm-hover-card class="justify-self-end print:hidden">
+    <ng-icon name="lucideAlertTriangle" hlmHoverCardTrigger size="16px" class="text-destructive mr-1.5" />
 
-    <hlm-hover-card-content *brnHoverCardContent class="text-sm w-80">
+    <hlm-hover-card-content *hlmHoverCardPortal class="text-sm w-80">
       <div class="flex flex-col items-start justify-start">
         <ul class="list-disc list-inside">
           @for (item of _selectedUserConstraints(); track $index) {
@@ -64,26 +64,24 @@
         </ul>
       </div>
     </hlm-hover-card-content>
-  </brn-hover-card>
+  </hlm-hover-card>
   }
 </div>
 
 <hlm-sheet #sheet>
-  <hlm-sheet-content *brnSheetContent="let ctx" class="p-0">
-    <brn-cmd class="w-full border-none" hlm>
-      <hlm-cmd-input-wrapper>
-        <hlm-icon name="lucideSearch" />
-        <input placeholder="Mitarbeiter suchen" brnCmdInput hlm />
-      </hlm-cmd-input-wrapper>
+  <hlm-sheet-content *hlmSheetPortal="let ctx" class="p-0">
+    <hlm-command class="w-full border-none">
+      <hlm-command-input placeholder="Mitarbeiter suchen" />
 
-      <div *brnCmdEmpty hlmCmdEmpty>No results found.</div>
+      <div hlmCommandEmptyState hlmCommandEmpty>Keine Mitarbeiter gefunden.</div>
 
-      <brn-cmd-list hlm>
-        <brn-cmd-group hlm label="Mitarbeiter">
+      <hlm-command-list>
+        <hlm-command-group>
+          <hlm-command-group-label>Mitarbeiter</hlm-command-group-label>
           @for (user of shift().eligibleUsers; track user) {
           @if(user | toUser:_profiles(); as profile) {
-          <button brnCmdItem hlm (click)="onSheetUserClick(user); $event.preventDefault(); $event.stopPropagation();">
-            <hlm-avatar hlmCmdIcon variant="small">
+          <button hlmCommandItem [value]="profile | displayName" (click)="onSheetUserClick(user); $event.preventDefault(); $event.stopPropagation();">
+            <hlm-avatar size="sm">
               <img [attr.src]="profile | avatar" hlmAvatarImage [attr.alt]="profile | displayName">
               <span hlmAvatarFallback>{{ profile | userLetter }}</span>
             </hlm-avatar>
@@ -92,14 +90,14 @@
               {{ profile | displayName }}
 
               @if (user | inList:shift().assignedUsers) {
-              <hlm-icon name="lucideCheck" hlmCmdIcon />
+              <ng-icon name="lucideCheck" />
               }
             </span>
           </button>
           }
           }
-        </brn-cmd-group>
-      </brn-cmd-list>
-    </brn-cmd>
+        </hlm-command-group>
+      </hlm-command-list>
+    </hlm-command>
   </hlm-sheet-content>
 </hlm-sheet>

@@ -8,27 +8,25 @@
 </header>
 
 
-<brn-table hlm class="@container border mt-4 block min-h-[335px] overflow-auto rounded-md"
-  [dataSource]="_computedModels()" [fixedLayout]="true" [trackBy]="trackModel" stickyHeader
-  [displayedColumns]="_displayedColumns()">
+<cdk-table tkdTable class="@container border mt-4 block min-h-[335px] overflow-auto rounded-md"
+  [dataSource]="_computedModels()" [fixedLayout]="true" [trackBy]="trackModel">
 
   <!--
-  <tkd-empty-table brnNoDataRow [filter]="filter" [totalCount]="_totalCount()" [filteredCount]="_filteredCount()" />
+  <tkd-empty-table *cdkNoDataRow [filter]="filter" [totalCount]="_totalCount()" [filteredCount]="_filteredCount()" />
   -->
 
-  <brn-column-def [name]="columns.User"
-    class="flex-[1_1_7rem] w-0 min-w-[7rem] @[1023]:flex-[1_0_5rem] overflow-hidden text-ellipsis">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.User">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="flex-[1_1_7rem] w-0 min-w-[7rem] @[1023]:flex-[1_0_5rem] overflow-hidden text-ellipsis">
       <tkd-sort-th [(current)]="_sort">
         Mitarbeiter
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="flex-[1_1_7rem] w-0 min-w-[7rem] @[1023]:flex-[1_0_5rem] overflow-hidden text-ellipsis">
       @if (e.profile; as user) {
       <span class="inline-flex flex-row flex-nowrap gap-2 items-center text-ellipsis overflow-hidden">
 
-        <hlm-avatar variant="medium" [class.hidden]="!container.sm()">
+        <hlm-avatar size="default" [class.hidden]="!container.sm()">
           <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
           <span hlmAvatarFallback>{{ user | userLetter }}</span>
         </hlm-avatar>
@@ -38,86 +36,85 @@
       } @else {
       <span class="font-medium text-primary/50">N/A</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Since" class="w-0 flex-[0_0_8rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Since">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_8rem]">
       <tkd-sort-th [(current)]="_sort">
         Seit / Eintritt
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_8rem]">
       @if (e.current?.applicableAfter; as date) {
       {{ date | toDate | date:'mediumDate' }}
       } @else {
       <span class="text-primary/50 font-medium">N/A</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Current" class="w-0 flex-[0_0_8rem]  @2xl:flex-[0_0_12rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Current">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_8rem] @2xl:flex-[0_0_12rem]">
       <tkd-sort-th [(current)]="_sort">
         <span class="whitespace-nowrap overflow-hidden text-ellipsis">
           Aktuelle Arbeitszeit
         </span>
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_8rem] @2xl:flex-[0_0_12rem]">
       {{ (e.current?.timePerWeek || 0) | duration:'default-hours' }} / Wochen
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.TimeTracking" class="w-0 flex-[0_0_5rem] whitespace-nowrap overflow-hidden
-   text-ellipsis">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.TimeTracking">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_5rem] whitespace-nowrap overflow-hidden text-ellipsis">
       ZE
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_5rem] whitespace-nowrap overflow-hidden text-ellipsis">
       @if (e.current?.excludeFromTimeTracking) {
       <span hlmBadge variant="default">Nein</span>
       } @else {
       <span hlmBadge variant="outline">Ja</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Vacation" class="w-0 flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Vacation">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_10rem]">
       Urlaub / Jahr
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_10rem]">
       {{ e.current?.vacationWeeksPerYear || 0 }} Wochen
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.EndsWith" class="w-0 flex-[0_0_8rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.EndsWith">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_8rem]">
       Endet mit
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_8rem]">
       @if (e.current?.endsWith; as date) {
       {{ date | toDate | date: 'mediumDate' }}
       } @else {
       <span class="text-primary/50 font-medium">N/A</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.VacationLeft" class="w-0 flex-[0_0_6rem] @4xl:flex-[0_0_10rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.VacationLeft">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_6rem] @4xl:flex-[0_0_10rem]">
       <tkd-sort-th [(current)]="_sort">
         Resturlaub
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e" class="flex flex-col justify-center items-start gap-0.5">
+    <cdk-cell *cdkCellDef="let e" class="flex flex-col justify-center items-start gap-0.5" tkdTd="w-0 flex-[0_0_6rem] @4xl:flex-[0_0_10rem]">
       @if (e.credits) {
       <span class="block whitespace-nowrap overflow-hidden text-ellipsis">
         {{ e.credits.vacationCreditsLeft | duration:'default-hours' }}
@@ -134,11 +131,11 @@
       } @else {
       <span class="text-primary/50 font-medium">N/A</span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Overtime" class="w-0 flex-[0_0_5rem] @4xl:flex-[0_0_8rem]">
-    <hlm-th *brnHeaderDef>
+  <ng-container [cdkColumnDef]="columns.Overtime">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_5rem] @4xl:flex-[0_0_8rem]">
       <tkd-sort-th [(current)]="_sort">
         <span class="hidden @4xl:block">
           ZA-Guthaben
@@ -148,9 +145,9 @@
           ZA
         </span>
       </tkd-sort-th>
-    </hlm-th>
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_5rem] @4xl:flex-[0_0_8rem]">
       @if (e.credits?.timeOffCredits?.seconds; as credits) {
       <span hlmBadge [variant]="credits > 0 ? 'destructive' : 'default'">
         {{ e.credits!.timeOffCredits | duration:'default-hours' }}
@@ -160,20 +157,20 @@
         0h
       </span>
       }
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-  <brn-column-def [name]="columns.Actions" class="w-0 flex-[0_0_5rem]">
-    <hlm-th *brnHeaderDef>
-    </hlm-th>
+  <ng-container [cdkColumnDef]="columns.Actions">
+    <cdk-header-cell *cdkHeaderCellDef tkdTh="w-0 flex-[0_0_5rem]">
+    </cdk-header-cell>
 
-    <hlm-td *brnCellDef="let e">
-      <button hlmBtn variant="ghost" size="icon" [brnMenuTriggerFor]="menu4">
-        <hlm-icon name="lucideMoreVertical" size="sm" />
+    <cdk-cell *cdkCellDef="let e" tkdTd="w-0 flex-[0_0_5rem]">
+      <button hlmBtn variant="ghost" size="icon" [hlmDropdownMenuTrigger]="menu4">
+        <ng-icon name="lucideMoreVertical" size="16px" />
       </button>
 
       <hlm-alert-dialog #dialog>
-        <hlm-alert-dialog-content *brnAlertDialogContent="let ctx">
+        <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
           <hlm-alert-dialog-header>
             <h3 hlmAlertDialogTitle>Eintrag wirklich löschen?</h3>
             <p hlmAlertDialogDescription>
@@ -190,33 +187,35 @@
       </hlm-alert-dialog>
 
       <ng-template #menu4>
-        <hlm-menu class="w-56">
-          <hlm-menu-label>Aktionen</hlm-menu-label>
-          <hlm-menu-separator />
-          <hlm-menu-group>
-            <button hlmMenuItem (click)="openModal(e.profile)">
-              <hlm-icon name="lucidePencil" hlmMenuIcon />
+        <hlm-dropdown-menu class="w-56">
+          <hlm-dropdown-menu-label>Aktionen</hlm-dropdown-menu-label>
+          <hlm-dropdown-menu-separator />
+          <hlm-dropdown-menu-group>
+            <button hlmDropdownMenuItem (click)="openModal(e.profile)">
+              <ng-icon name="lucidePencil" />
               <span>Setzten</span>
             </button>
 
-          </hlm-menu-group>
+          </hlm-dropdown-menu-group>
 
           @if (!e.currentIsNext && e.current && !e.currentEnded) {
-          <hlm-menu-separator />
-          <hlm-menu-group>
-            <button hlmMenuItem class="text-destructive hover:text-destructive" [brnAlertDialogTriggerFor]="dialog">
-              <hlm-icon name="lucideTrash2" hlmMenuIcon />
+          <hlm-dropdown-menu-separator />
+          <hlm-dropdown-menu-group>
+            <button hlmDropdownMenuItem class="text-destructive hover:text-destructive" [hlmAlertDialogTriggerFor]="dialog">
+              <ng-icon name="lucideTrash2" />
               <span>Löschen</span>
             </button>
-          </hlm-menu-group>
+          </hlm-dropdown-menu-group>
           }
-        </hlm-menu>
+        </hlm-dropdown-menu>
       </ng-template>
 
-    </hlm-td>
-  </brn-column-def>
+    </cdk-cell>
+  </ng-container>
 
-</brn-table>
+  <cdk-header-row tkdHeaderRow *cdkHeaderRowDef="_displayedColumns(); sticky: true" />
+  <cdk-row tkdRow *cdkRowDef="let row; columns: _displayedColumns()" />
+</cdk-table>
 
 <nz-modal [nzVisible]="!!analyze" [nzFooter]="null" [nzClosable]="true" (nzOnCancel)="analyze = null">
   <ng-container *nzModalContent>

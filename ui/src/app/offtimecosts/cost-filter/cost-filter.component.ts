@@ -1,22 +1,19 @@
-import { BrnRadioGroupModule } from '@spartan-ng/ui-radiogroup-brain';
-import { BrnSeparatorModule } from '@spartan-ng/ui-separator-brain';
+import { profileSelectLabels } from '../../common/select-labels';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmInputImports } from '@spartan-ng/helm/input';
+import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
+import { HlmSheetImports } from '@spartan-ng/helm/sheet';
 import { ChangeDetectionStrategy, Component, ElementRef, Input, ViewChild, computed, inject, input, model, output } from "@angular/core";
 import { lucideFilter } from '@ng-icons/lucide';
-import { BrnSelectModule } from '@spartan-ng/ui-select-brain';
-import { BrnSheetModule } from '@spartan-ng/ui-sheet-brain';
-import { HlmAvatarModule } from '@tierklinik-dobersberg/angular/avatar';
-import { HlmButtonModule } from "@tierklinik-dobersberg/angular/button";
-import { HlmIconModule, provideIcons } from "@tierklinik-dobersberg/angular/icon";
-import { HlmInputModule } from '@tierklinik-dobersberg/angular/input';
 import { DisplayNamePipe, ToUserPipe } from "@tierklinik-dobersberg/angular/pipes";
-import { HlmSelectModule } from '@tierklinik-dobersberg/angular/select';
-import { HlmSheetModule } from "@tierklinik-dobersberg/angular/sheet";
 import { Profile } from "@tierklinik-dobersberg/apis/idm/v1";
 import { injectComputedFilterSheetSide } from "@tierklinik-dobersberg/angular/behaviors";
 import { UserAvatarPipe, UserLetterPipe } from "@tierklinik-dobersberg/angular/pipes";
-import { HlmSeparatorModule } from '@tierklinik-dobersberg/angular/separator';
 import { LayoutService } from '@tierklinik-dobersberg/angular/layout';
-import { HlmRadioGroupModule } from '@tierklinik-dobersberg/angular/radiogroup';
 import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { FormsModule } from '@angular/forms';
 
@@ -41,21 +38,17 @@ export const emptyFilter: CostFilter = {
   standalone: true,
   templateUrl: './cost-filter.component.html',
   imports: [
-    HlmSheetModule,
-    BrnSheetModule,
-    HlmInputModule,
-    HlmSelectModule,
-    BrnSelectModule,
-    HlmButtonModule,
-    HlmIconModule,
-    HlmAvatarModule,
+    HlmSheetImports,
+    HlmInputImports,
+    HlmSelectImports,
+    HlmButtonImports,
+    NgIcon,
+    HlmAvatarImports,
     DisplayNamePipe,
     FormsModule,
-    BrnSeparatorModule,
-    HlmRadioGroupModule,
-    BrnRadioGroupModule,
+    HlmRadioGroupImports,
     NzDatePickerModule,
-    HlmSeparatorModule,
+    HlmSeparatorImports,
     ToUserPipe,
     UserLetterPipe,
     UserAvatarPipe,
@@ -64,6 +57,8 @@ export const emptyFilter: CostFilter = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OffTimeCostFilterComponent {
+  protected readonly _profileLabels = profileSelectLabels(() => this.profiles());
+
   protected readonly _layout = inject(LayoutService);
 
   @ViewChild('triggerButton', { read: ElementRef, static: true})

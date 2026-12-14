@@ -9,7 +9,7 @@
     }
 
     @if (_holiday(); as holiday) {
-    <brn-separator hlm decorative orientation="vertical" class="w-[1px] h-[10px]" />
+    <hlm-separator decorative orientation="vertical" class="w-[1px] h-[10px]" />
 
     <span class="overflow-hidden text-ellipsis whitespace-nowrap">
       {{ holiday.localName }}
@@ -48,18 +48,21 @@
     }">
 
     @if (layout.md()) {
-    <brn-select [ngModel]="shift.assignedUsers"
-      (ngModelChange)="updateShiftAssignments(shift, $event)" [multiple]="true" class="w-full"
+    <hlm-select-multiple [ngModel]="shift.assignedUsers"
+      (ngModelChange)="updateShiftAssignments(shift, $event)" class="w-full"
       [disabled]="_readonly()">
-      <tkd-shift-select [shift]="shift" brnSelectTrigger class="w-full px-1.5 py-1 print:p-0.5" />
+      <button type="button" brnSelectTrigger class="block w-full text-left">
+        <tkd-shift-select [shift]="shift" class="w-full px-1.5 py-1 print:p-0.5" />
+      </button>
 
-      <hlm-select-content class="max-h-[30rem]">
+      <hlm-select-content *hlmSelectPortal class="max-h-[30rem]">
+        <hlm-select-group>
         @for (userId of (shift.eligibleUsers|joinLists:shift.assignedUsers); track userId) {
         @if (userId | toUser:_profiles(); as user) {
-        <hlm-option [value]="user.user!.id">
+        <hlm-select-item [value]="user.user!.id">
           <hlm-avatar
             class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-4"
-            variant="small">
+            size="sm">
             <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
             <span hlmAvatarFallback>{{ user | userLetter }}</span>
           </hlm-avatar>
@@ -75,11 +78,12 @@
               }
             </span>
           </span>
-        </hlm-option>
+        </hlm-select-item>
         }
         }
+        </hlm-select-group>
       </hlm-select-content>
-    </brn-select>
+    </hlm-select-multiple>
     } @else {
     <tkd-shift-select [shift]="shift" class="w-full px-1.5 py-1" />
     }

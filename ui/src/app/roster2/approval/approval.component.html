@@ -7,7 +7,7 @@
   </p>
 </hlm-dialog-header>
 
-<brn-separator hlmSeparator />
+<hlm-separator />
 
 <table class="w-ffit border border-collapse rounded table-fixed border-subtle mt-4 mb-4">
   <thead>
@@ -30,7 +30,7 @@
         @if ((wt.userId | toUser:profiles()); as user) {
         <span class="flex flex-row items-center justify-start gap-2 text-left">
 
-          <hlm-avatar variant="medium" class="border border-secondary bg-secondary">
+          <hlm-avatar size="default" class="border border-secondary bg-secondary">
             <img [attr.src]="user | avatar" hlmAvatarImage [attr.alt]="user | displayName">
 
             <span class="uppercase" hlmAvatarFallback [style.backgroundColor]="user | color"
@@ -121,7 +121,7 @@
   </tbody>
 </table>
 
-<brn-separator hlmSeparator />
+<hlm-separator />
 
 <hlm-dialog-footer class="p-1 gap-2">
   <button type="submit" hlmBtn variant="secondary" (click)="abort()">Abbrechen</button>

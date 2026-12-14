@@ -1,6 +1,6 @@
 
 # Build the frontend
-FROM node:20 as uibuild
+FROM node:24 AS uibuild
 ARG CONFIGURATION="production"
 
 WORKDIR /app/ui
@@ -9,8 +9,6 @@ RUN npm install -g pnpm
 COPY ui/.npmrc ui/package.json ui/package-lock.json ./
 RUN --mount=type=secret,id=github_token \
   echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/github_token)" >> ./.npmrc && npx npm install && rm .npmrc
-
-RUN npx browserslist@latest --update-db
 
 COPY ./ui .
 RUN npm run build -- --configuration $CONFIGURATION && rm -r .angular/cache node_modules
