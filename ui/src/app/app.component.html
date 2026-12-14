@@ -49,8 +49,8 @@ Next to the sidebar there's the main content container including the header
 
     <div class="flex flex-row justify-between items-center flex-grow-0 gap-4">
       @if (!layout.lg() || _isRosterView()) {
-      <button hlmBtn variant="ghost" size="icon">
-        <ng-icon name="lucideMenu" size="16px" (click)="drawerVisible = !drawerVisible"></ng-icon>
+      <button hlmBtn variant="ghost" size="icon" (click)="drawerVisible = !drawerVisible">
+        <ng-icon name="lucideMenu" size="16px"></ng-icon>
       </button>
       }
 

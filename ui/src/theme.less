@@ -1,12 +1,23 @@
-// Import the official default less style file
-@import "../node_modules/ng-zorro-antd/ng-zorro-antd.less";
+// The ng-zorro styles are placed into their own cascade layer.
+// Tailwind 4 puts its utilities into the "utilities" layer and unlayered CSS
+// always wins over layered CSS, so without a layer the global ng-zorro resets
+// (e.g. `button { color: inherit }`) would override tailwind utility classes.
+// The order matches the previous (Tailwind 3, unlayered) behavior where the
+// ng-zorro styles came first and were overridden by the tailwind preflight,
+// components and utilities.
+@layer theme, zorro, base, components, utilities;
 
-@primary-color: #194B7D;
-@success-color: #4CAF50;
-@processing-color: #68A4E1;
-@error-color: #F44336;
-@highlight-color: #FF9800;
-@warning-color: #ff9800;
-@text-color: #181818;
-@text-color-secondary: #717171;
-@heading-color: #181818;
+@layer zorro {
+  // Import the official default less style file
+  @import "../node_modules/ng-zorro-antd/ng-zorro-antd.less";
+
+  @primary-color: #194B7D;
+  @success-color: #4CAF50;
+  @processing-color: #68A4E1;
+  @error-color: #F44336;
+  @highlight-color: #FF9800;
+  @warning-color: #ff9800;
+  @text-color: #181818;
+  @text-color-secondary: #717171;
+  @heading-color: #181818;
+}

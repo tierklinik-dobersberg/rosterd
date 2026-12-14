@@ -238,7 +238,7 @@ export class AdminComponent implements OnInit {
     this.dialog
       .open(WorkshiftsComponent, {
         context: shift,
-        contentClass: 'max-w-[unset]',
+        contentClass: 'w-fit max-w-[calc(100%-2rem)] sm:max-w-[90vw]',
         closeOnOutsidePointerEvents: false,
       })
       .closed$

@@ -14,6 +14,7 @@ import { TkdConnectModule } from '@tierklinik-dobersberg/angular/connect';
 import { TkdLayoutModule, provideBreakpoints } from '@tierklinik-dobersberg/angular/layout';
 import { Breakpoints } from '@tierklinik-dobersberg/tailwind/breakpoints';
 import { NZ_DATE_CONFIG, NZ_I18N, de_DE } from 'ng-zorro-antd/i18n';
+import { provideNzNativeDateAdapter } from 'ng-zorro-antd/core/time';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { environment } from '../environments/environment';
 import { routes } from './app.routes';
@@ -31,6 +32,8 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'de' },
     { provide: APP_BASE_HREF, useValue: '/' },
     { provide: NZ_DATE_CONFIG, useValue: { firstDayOfWeek: 1 } },
+    // ng-zorro >= 20 requires an explicit date adapter for the date pickers
+    provideNzNativeDateAdapter(),
     importProvidersFrom(NzModalModule),
     importProvidersFrom(TkdConnectModule.forRoot(environment)),
     importProvidersFrom(TkdLayoutModule),

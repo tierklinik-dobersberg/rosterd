@@ -217,7 +217,7 @@ export class TkdRosterOverviewComponent implements OnInit {
 
   approve(id: string) {
     this.dialog.open(ApprovalComponent, {
-      contentClass: 'max-w-[90vw]',
+      contentClass: 'w-fit max-w-[90vw] sm:max-w-[90vw] max-h-[90vh] overflow-y-auto',
       context: {
         id: id,
       },

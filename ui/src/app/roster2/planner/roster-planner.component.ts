@@ -103,7 +103,7 @@ export class TkdRosterPlannerComponent {
     this.dialog.open(ApprovalComponent, {
       // limit the height so the dialog can be scrolled if it's larger than
       // the screen (e.g. many employees)
-      contentClass: 'w-fit max-w-[90vw] max-h-[90vh] overflow-y-auto',
+      contentClass: 'w-fit max-w-[90vw] sm:max-w-[90vw] max-h-[90vh] overflow-y-auto',
       context: {
         id: this._service.rosterId(),
       },
