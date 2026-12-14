@@ -368,6 +368,7 @@ export class OfftimeComponent {
 
   openOfftimeDialog(entry?: OffTimeEntry) {
     const ref = this.dialog.open(CreateOfftimeComponent, {
+      contentClass: 'sm:max-w-lg',
       closeOnOutsidePointerEvents: false,
       context: {
         entry,

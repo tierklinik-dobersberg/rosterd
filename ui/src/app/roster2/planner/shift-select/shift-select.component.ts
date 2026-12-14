@@ -9,6 +9,10 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
   standalone: false,
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'tkd-shift-select',
+  host: {
+    // block element so w-full/padding apply when used as the select trigger content
+    class: 'block',
+  },
   templateUrl: './shift-select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

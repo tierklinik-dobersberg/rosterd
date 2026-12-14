@@ -175,7 +175,7 @@
         </hlm-alert-dialog>
 
         <ng-template #exportMenu>
-          <hlm-dropdown-menu class="min-w-[12rem] print:hidden -mt-1 rounded-t-none">
+          <hlm-dropdown-menu-sub class="min-w-[12rem] print:hidden">
             <hlm-dropdown-menu-group>
               <button hlmDropdownMenuItem (click)="_service.exportRoster('ical', e.roster.id)">
                 Als iCal herunterladen
@@ -196,7 +196,7 @@
                 Als E-Mail verschicken
               </button>
             </hlm-dropdown-menu-group>
-          </hlm-dropdown-menu>
+          </hlm-dropdown-menu-sub>
         </ng-template>
 
         <ng-template #menu4>
@@ -209,7 +209,7 @@
                 <span>Anzeigen</span>
               </button>
 
-              <button hlmDropdownMenuItem [hlmDropdownMenuTrigger]="exportMenu">
+              <button hlmDropdownMenuItem [hlmDropdownMenuSubTrigger]="exportMenu">
                 <ng-icon name="lucideDownload" />
 
                 Exportieren...

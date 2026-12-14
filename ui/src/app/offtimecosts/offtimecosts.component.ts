@@ -315,6 +315,7 @@ export class OfftimecostsComponent implements OnInit {
 
   openCreateDialog() {
     this.dialog.open(CreatecostsComponent, {
+      contentClass: 'sm:max-w-lg',
       closeOnOutsidePointerEvents: false,
     })
       .closed$

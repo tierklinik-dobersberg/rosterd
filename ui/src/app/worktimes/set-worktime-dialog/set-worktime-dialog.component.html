@@ -26,7 +26,7 @@
     <hlm-separator />
 
     <app-error-messages>
-      <label hlmLabel for="workTimePerWeek">
+      <label hlmLabel for="workTimePerWeek" class="flex-col items-stretch! gap-1">
         Arbeitszeit / Woche *
         <input hlmInput placeholder="40h" #wt="ngModel" duration [(ngModel)]="_workTimePerWeek" type="text" required
           name="workTimePerWeek" class="w-full" />
@@ -34,7 +34,7 @@
     </app-error-messages>
 
     <app-error-messages>
-      <label hlmLabel for="vacationPerYear">
+      <label hlmLabel for="vacationPerYear" class="flex-col items-stretch! gap-1">
         Urlaubswochen / Jahr *
         <input hlmInput [(ngModel)]="_vacationPerYear" type="number" required [min]="2" name="vacationPerYear"
           class="w-full" />
@@ -42,7 +42,7 @@
     </app-error-messages>
 
     <app-error-messages>
-      <label hlmLabel for="overtimeAllowance">
+      <label hlmLabel for="overtimeAllowance" class="flex-col items-stretch! gap-1">
         Überstundenpauschale / Monat
         <input hlmInput placeholder="0h" duration [(ngModel)]="_overtimeAllowance" type="text" name="overtimeAllowance"
           class="w-full" />
@@ -51,14 +51,14 @@
 
 
     <app-error-messages>
-      <label hlmLabel for="from">
+      <label hlmLabel for="from" class="flex-col items-stretch! gap-1">
         Gültig ab *
         <input hlmInput [(ngModel)]="_from" type="date" name="from" required class="w-full" />
       </label>
     </app-error-messages>
 
     <app-error-messages>
-      <label hlmLabel for="to">
+      <label hlmLabel for="to" class="flex-col items-stretch! gap-1">
         Gültig bis
         <input hlmInput [(ngModel)]="_to" type="date" name="to" class="w-full" />
       </label>

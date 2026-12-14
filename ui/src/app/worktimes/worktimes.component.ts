@@ -289,6 +289,7 @@ export class WorktimesComponent implements OnInit {
 
   openModal(profile: Profile) {
     this.dialog.open(SetWorktimeDialogComponent, {
+      contentClass: 'sm:max-w-lg',
       context: profile,
     })
       .closed$

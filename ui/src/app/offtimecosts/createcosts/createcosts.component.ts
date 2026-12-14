@@ -52,7 +52,7 @@ export type VacationType = 'vacation' | 'timeoff' | '';
     `
     @reference "../../../styles.css";
     :host {
-      @apply block w-[440px];
+      @apply block w-full sm:w-[440px];
     }
     `
   ]

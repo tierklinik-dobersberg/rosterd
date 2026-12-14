@@ -36,7 +36,7 @@
     </div>
 
     <div class="flex flex-col">
-      <label hlmLabel for="comment">
+      <label hlmLabel for="comment" class="flex-col items-stretch! gap-1">
         Beschreibung (optional)
         <input type="text" hlmInput class="w-full" name="comment" [(ngModel)]="_comment">
       </label>
@@ -44,7 +44,7 @@
 
     <div class="flex flex-col">
       <app-error-messages>
-        <label hlmLabel for="costs">
+        <label hlmLabel for="costs" class="flex-col items-stretch! gap-1">
           Zeit *
           <input type="text" duration hlmInput class="w-full" name="costs" required
             [ngModel]="_costs() | duration:'default-hours':'s'" (ngModelChange)="updateCosts($event)">
@@ -54,7 +54,7 @@
 
     <div class="flex flex-col">
       <app-error-messages>
-        <label hlmLabel for="date">Datum *
+        <label hlmLabel for="date" class="flex-col items-stretch! gap-1">Datum *
           <nz-date-picker hlmInput [nzShowTime]="false" name="date" required [(ngModel)]="_date"></nz-date-picker>
         </label>
       </app-error-messages>
