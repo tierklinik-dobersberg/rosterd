@@ -59,6 +59,8 @@
         <hlm-select-group>
         @for (userId of (shift.eligibleUsers|joinLists:shift.assignedUsers); track userId) {
         @if (userId | toUser:_profiles(); as user) {
+        <!-- deleted users are only listed if they are still assigned (so they can be removed) -->
+        @if (!user.user?.deleted || (userId | inList:shift.assignedUsers)) {
         <hlm-select-item [value]="user.user!.id">
           <hlm-avatar
             class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-4"
@@ -79,6 +81,7 @@
             </span>
           </span>
         </hlm-select-item>
+        }
         }
         }
         </hlm-select-group>

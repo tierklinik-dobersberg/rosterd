@@ -195,6 +195,10 @@ export class OfftimecostsComponent implements OnInit {
     }
 
     return entries.filter((cost) => {
+      if (!filter.showDeleted && cost.profile?.user?.deleted) {
+        return false;
+      }
+
       if (filter.profiles && filter.profiles.length > 0 && cost.profile) {
         if (!filter.profiles.includes(cost.profile.user!.id)) {
           return false

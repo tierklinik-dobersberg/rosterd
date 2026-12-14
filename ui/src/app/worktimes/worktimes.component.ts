@@ -10,6 +10,8 @@ import { TkdTableImports } from '../common/table/table';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, TrackByFunction, computed, inject, model, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { Timestamp } from '@bufbuild/protobuf';
 import { ConnectError } from '@connectrpc/connect';
 import { lucideMoreVertical, lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
@@ -85,6 +87,8 @@ const sortFns: { [key in Columns]?: SortFunc } = {
   imports: [
     CommonModule,
     FormsModule,
+    HlmCheckboxImports,
+    HlmLabelImports,
     TkdRoster2Module,
     NzAvatarModule,
     NzModalModule,
@@ -140,8 +144,13 @@ export class WorktimesComponent implements OnInit {
   protected readonly _credits = signal<UserVacationSum[]>([]);
   protected readonly _sort = model<SortColumn<typeof sortFns> | null>(null)
 
+  /** Whether deleted users should be shown */
+  protected readonly _showDeleted = model(false);
+
   protected readonly _computedModels = computed<Model[]>(() => {
-    const profiles = this._profiles();
+    const showDeleted = this._showDeleted();
+    const profiles = this._profiles()
+      .filter(p => showDeleted || !p.user?.deleted);
     const workTimes = this._workTimes();
     const credits = this._credits();
     const sort = this._sort();

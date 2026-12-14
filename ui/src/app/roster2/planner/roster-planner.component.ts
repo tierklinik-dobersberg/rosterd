@@ -45,11 +45,12 @@ export class TkdRosterPlannerComponent {
     const eligible = this._service.eligibleProfiles()
     const all = this._service.profiles();
 
+    // deleted users are never offered for planning
     if (showAll) {
-      return all
+      return all.filter(p => !p.user?.deleted)
     }
 
-    return eligible
+    return eligible.filter(p => !!p && !p.user?.deleted)
   });
 
   /** The currently selected user ID, if any */

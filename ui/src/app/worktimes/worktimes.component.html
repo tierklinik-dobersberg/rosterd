@@ -2,9 +2,15 @@
   <h2 class="font-light text-xl 2xl:text-2xl ">
     Arbeitszeiten
   </h2>
-  @if (_loading()) {
-  <hlm-spinner />
-  }
+  <div class="flex flex-row items-center gap-4">
+    @if (_loading()) {
+    <hlm-spinner />
+    }
+    <label hlmLabel class="font-normal text-sm">
+      <hlm-checkbox name="showDeleted" [(ngModel)]="_showDeleted" />
+      Gelöschte Mitarbeiter anzeigen
+    </label>
+  </div>
 </header>
 
 

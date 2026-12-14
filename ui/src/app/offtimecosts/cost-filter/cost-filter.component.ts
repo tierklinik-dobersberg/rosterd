@@ -1,6 +1,8 @@
 import { profileSelectLabels } from '../../common/select-labels';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmRadioGroupImports } from '@spartan-ng/helm/radio-group';
@@ -24,6 +26,8 @@ export interface CostFilter {
   timeRange: [Date, Date] | null;
   type: CostType;
   reason: CostReason;
+  /** Whether entries of deleted users should be shown */
+  showDeleted: boolean;
 }
 
 export const emptyFilter: CostFilter = {
@@ -31,6 +35,7 @@ export const emptyFilter: CostFilter = {
   timeRange: null,
   type: 'all',
   reason: 'all',
+  showDeleted: false,
 }
 
 @Component({
@@ -47,6 +52,8 @@ export const emptyFilter: CostFilter = {
     DisplayNamePipe,
     FormsModule,
     HlmRadioGroupImports,
+    HlmCheckboxImports,
+    HlmLabelImports,
     NzDatePickerModule,
     HlmSeparatorImports,
     ToUserPipe,
@@ -73,6 +80,7 @@ export class OffTimeCostFilterComponent {
     this._timeRangeFilter.set(fn.timeRange);
     this._typeFilter.set(fn.type);
     this._reasonFilter.set(fn.reason);
+    this._showDeletedFilter.set(!!fn.showDeleted);
   }
   get filter() {
     return this._computedCurrentFilter();
@@ -85,6 +93,14 @@ export class OffTimeCostFilterComponent {
   protected readonly _timeRangeFilter = model<[Date, Date] | null>(null);
   protected readonly _typeFilter = model<CostType>('all')
   protected readonly _reasonFilter = model<CostReason>('all')
+  protected readonly _showDeletedFilter = model(false);
+
+  /** Profiles selectable in the user filter (deleted users only if they should be shown) */
+  protected readonly _selectableProfiles = computed(() => {
+    const showDeleted = this._showDeletedFilter();
+
+    return this.profiles().filter(p => showDeleted || !p.user?.deleted);
+  });
 
   protected readonly _computedCurrentFilter = computed(() => {
     const filter: CostFilter = {
@@ -92,6 +108,7 @@ export class OffTimeCostFilterComponent {
       timeRange: this._timeRangeFilter(),
       type: this._typeFilter(),
       reason: this._reasonFilter(),
+      showDeleted: this._showDeletedFilter(),
     }
 
     return filter;
@@ -103,7 +120,8 @@ export class OffTimeCostFilterComponent {
     return (!current.profiles || current.profiles.length === 0)
       && current.timeRange === null
       && current.type === 'all'
-      && current.reason === 'all';
+      && current.reason === 'all'
+      && !current.showDeleted;
   })
 
   protected readonly _computedButtonVariant = computed(() => {

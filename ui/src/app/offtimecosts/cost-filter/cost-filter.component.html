@@ -4,17 +4,19 @@
     Filter
   </button>
 
-  <hlm-sheet-content *hlmSheetPortal="let ctx" class="overflow-y-auto [&>*:not(hlm-sheet-header)]:px-4">
-    <h3 hlmSheetTitle class="flex flex-row items-center gap-2 justify-center sm:justify-start">
-      @if (_layout.md()) {
-      <ng-icon class="text-primary/50" name="lucideFilter" />
-      }
+  <hlm-sheet-content *hlmSheetPortal="let ctx" class="overflow-y-auto p-6 [&>hlm-sheet-header]:p-0 [&>hlm-sheet-header]:pr-8">
+    <hlm-sheet-header>
+      <h3 hlmSheetTitle class="flex flex-row items-center gap-2 justify-center sm:justify-start">
+        @if (_layout.md()) {
+        <ng-icon class="text-primary/50" name="lucideFilter" />
+        }
 
-      Abwesenheiten filtern
-    </h3>
+        Abwesenheiten filtern
+      </h3>
 
-    <p hlmSheetDescription>Hier kannst du die Abwesenheits-Einträge filtern.</p>
-    <hlm-separator />
+      <p hlmSheetDescription>Hier kannst du die Abwesenheits-Einträge filtern.</p>
+      <hlm-separator />
+    </hlm-sheet-header>
 
     <div class="space-y-4 py-4">
       <div class="space-y-0.5 py-4">
@@ -51,7 +53,7 @@
 
           <hlm-select-content *hlmSelectPortal class="max-h-[30rem]">
             <hlm-select-group>
-            @for (user of profiles(); track user.user!.id) {
+            @for (user of _selectableProfiles(); track user.user!.id) {
             <hlm-select-item [value]="user.user!.id" class="group">
               <hlm-avatar
                 class="transition-shadow duration-200 ease-in-out group-hover:ring-2 group-hover:ring-primary/50 group-hover:ring-offset-2 mr-4"
@@ -66,6 +68,13 @@
         </hlm-select-content>
 
         </hlm-select-multiple>
+      </div>
+
+      <div class="py-2">
+        <label hlmLabel class="font-normal">
+          <hlm-checkbox name="showDeleted" [(ngModel)]="_showDeletedFilter" />
+          Gelöschte Mitarbeiter anzeigen
+        </label>
       </div>
 
       <hlm-separator decorative />
