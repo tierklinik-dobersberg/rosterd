@@ -9,7 +9,10 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"os"
+	"os/signal"
 	"strings"
+	"syscall"
 
 	"github.com/bufbuild/connect-go"
 	"github.com/sirupsen/logrus"
@@ -65,16 +68,39 @@ func main() {
 		l.Fatal("failed to create service catalog client", "error", err.Error())
 	}
 
-	if err := discovery.Register(ctx, catalog, &discovery.ServiceInstance{
+	// stop gracefully when the container is stopped
+	signalCtx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
+	defer stop()
+
+	registration, err := discovery.Register(signalCtx, catalog, &discovery.ServiceInstance{
 		Name:    string(wellknown.RosterV1ServiceScope),
 		Address: cfg.AdminAddress,
-	}); err != nil {
+	})
+	if err != nil {
 		l.Error("failed to register at service catalog", "error", err.Error())
 	}
 
-	if err := apisrv.Serve(context.Background(), publicServer, adminServer); err != nil {
+	// Serve until SIGTERM. On shutdown, the instance is removed from the
+	// service catalog first so other services stop sending requests to it,
+	// then in-flight requests are completed.
+	err = apisrv.ServeWithOptions(signalCtx, apisrv.ServeOptions{
+		BeforeShutdown: func(ctx context.Context) {
+			l.Info("shutting down")
+
+			if registration == nil {
+				return
+			}
+
+			if err := registration.Deregister(ctx); err != nil {
+				l.Error("failed to deregister from service catalog", "error", err.Error())
+			}
+		},
+	}, publicServer, adminServer)
+	if err != nil {
 		logrus.Fatalf("failed to serve: %s", err)
 	}
+
+	l.Info("shutdown complete")
 }
 
 func bootstrapRosterManagerRole(p *config.Providers) error {
@@ -150,7 +176,7 @@ func getStaticFilesHandler(path string) (http.Handler, error) {
 
 var serverContextKey = struct{ S string }{S: "serverContextKey"}
 
-func prepareConnectServer(p *config.Providers) (public, admin *http.Server) {
+func prepareConnectServer(p *config.Providers) (public, admin *apisrv.Server) {
 	privacyInterceptor := privacy.NewFilterInterceptor(privacy.SubjectResolverFunc(func(ctx context.Context, ar connect.AnyRequest) (string, []string, error) {
 		remoteUser := auth.From(ctx)
 
